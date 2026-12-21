@@ -16,7 +16,8 @@ html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Calibri,Carlito,"Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15;color:var(--ink)}
 h1{font-size:clamp(32px,5vw,48px);margin:0 0 14px}h2{font-size:clamp(26px,3.6vw,34px);margin:64px 0 10px;padding-top:12px;border-top:1px solid var(--line)}h3{font-size:clamp(21px,2.6vw,25px);margin:40px 0 8px}
-main{max-width:860px;margin:0 auto;padding:0 20px 80px}p{margin:0 0 14px}b,strong{font-weight:700}
+main{padding:0 clamp(16px,3vw,48px) 80px}
+figure>*{max-width:1000px;margin-left:auto;margin-right:auto}figure>svg:not(#forcesSvg){max-width:880px}p{margin:0 0 14px}b,strong{font-weight:700}
 a{color:var(--acc)}.mut{color:var(--mut)}
 figure{margin:26px 0;padding:16px;background:var(--panel);border-radius:10px}figure img,figure video{display:block;width:100%;height:auto;border-radius:6px;background:#fff}
 figcaption{font-size:15px;line-height:1.45;color:var(--mut);margin-top:10px}figcaption b{color:var(--ink)}
@@ -36,11 +37,11 @@ canvas{display:block;width:100%;border-radius:6px}
 <body>
 <style>
 nav{border-bottom:1px solid var(--line);background:var(--bg);z-index:5}
-nav .scroll{overflow-x:auto;scrollbar-width:thin;display:flex;gap:4px;max-width:1100px;margin:0 auto;padding:6px 14px;white-space:nowrap}
+nav .scroll{overflow-x:auto;scrollbar-width:thin;display:flex;gap:4px;padding:6px clamp(10px,3vw,40px);white-space:nowrap}
 nav a{flex:none;text-decoration:none;color:var(--ink);font-size:15px;padding:10px 10px;border-radius:6px}nav a:hover{background:var(--panel)}
 @media(min-width:900px){nav{position:sticky;top:0}}
-header{max-width:860px;margin:0 auto;padding:44px 20px 0}
-.lead{font-size:19px;color:var(--mut);max-width:62ch}
+header{padding:44px clamp(16px,3vw,48px) 0}
+.lead{font-size:19px;color:var(--mut)}
 </style>
 <nav aria-label="Sections"><div class="scroll">
 <a href="#forces">Four forces</a><a href="#airfoil">Airfoil &amp; pressure</a><a href="#energy">Energy &amp; Bernoulli</a><a href="#drag">Drag &amp; efficiency</a><a href="#axes">Three axes</a><a href="#stability">CG &amp; stability</a><a href="#controls">Control surfaces</a><a href="#turning">Turning</a><a href="#aoa">Angle of attack &amp; stall</a><a href="#case">Integrated case</a><a href="#sources">Sources</a>
@@ -63,7 +64,8 @@ header{max-width:860px;margin:0 auto;padding:44px 20px 0}
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc3f2"/><stop offset="1" stop-color="#d9ecfb"/></linearGradient>
 </defs>
 <rect width="800" height="400" fill="url(#sky)" rx="8"/>
-<g id="clouds" fill="#fff" opacity=".85"></g>
+<clipPath id="skyclip"><rect width="800" height="400" rx="8"/></clipPath>
+<g id="clouds" fill="#fff" opacity=".85" clip-path="url(#skyclip)"></g>
 <g id="plane" transform="translate(400,200)">
  <path d="M-170,6 C-150,-14 -60,-20 110,-18 C150,-17 178,-8 186,4 C178,16 150,22 110,22 L-130,22 C-150,22 -166,16 -170,6 Z" fill="#f4f6f8" stroke="#2b2f36" stroke-width="2"/>
  <path d="M-150,0 L-188,-62 L-168,-62 L-120,-4 Z" fill="#dfe3e8" stroke="#2b2f36" stroke-width="2"/>
