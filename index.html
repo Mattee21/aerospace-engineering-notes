@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction to aerospace engineering</title>
+<meta name="claude:search" content="Illustrated study notes on introductory aerospace engineering: the four forces of flight, airfoils and pressure, Bernoulli and energy, drag and efficiency, then flight dynamics with the three axes, centre of gravity and stability, control surfaces and banked turns. Written as continuous textbook-style notes with formulas, labelled diagrams, real NASA and FAA pictures, short video clips and interactive animations such as an airflow simulator, a drag curve and a 3D aircraft that pitches, rolls and yaws.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1b1b1b,#e9e9e6);--mut:light-dark(#5a5a5a,#a9aaa8);--line:light-dark(#d9dadc,#34373c);--panel:light-dark(#f5f6f8,#1a1d22);--acc:light-dark(#1d4ed8,#7da4ff);--red:light-dark(#c62828,#ff6f6f);--grn:light-dark(#1b7f3b,#5fd08a);--amb:light-dark(#b45309,#f4a64a);--vio:light-dark(#6d28d9,#b392ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Calibri,Carlito,"Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15;color:var(--ink)}
+h1{font-size:clamp(32px,5vw,48px);margin:0 0 14px}h2{font-size:clamp(26px,3.6vw,34px);margin:64px 0 10px;padding-top:12px;border-top:1px solid var(--line)}h3{font-size:clamp(21px,2.6vw,25px);margin:40px 0 8px}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}p{margin:0 0 14px}b,strong{font-weight:700}
+a{color:var(--acc)}.mut{color:var(--mut)}
+figure{margin:26px 0;padding:16px;background:var(--panel);border-radius:10px}figure img,figure video{display:block;width:100%;height:auto;border-radius:6px;background:#fff}
+figcaption{font-size:15px;line-height:1.45;color:var(--mut);margin-top:10px}figcaption b{color:var(--ink)}
+svg{display:block;width:100%;height:auto}svg text{font-family:Calibri,Carlito,"Source Sans 3",sans-serif;fill:var(--ink)}
+.eq{display:flex;flex-wrap:wrap;justify-content:center;column-gap:48px;overflow-x:auto;margin:6px 0 16px}.eq .katex-display{margin:.45em 0}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:12px;font-size:15px}
+.ctl label{display:flex;align-items:center;gap:8px}
+input[type=range]{width:min(260px,60vw);height:30px;accent-color:var(--acc)}
+button{font:600 15px/1 inherit;font-family:inherit;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--acc)}button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.read{font-size:15px;display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px}.read b{font-variant-numeric:tabular-nums}
+canvas{display:block;width:100%;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav{border-bottom:1px solid var(--line);background:var(--bg);z-index:5}
+nav .scroll{overflow-x:auto;display:flex;gap:4px;max-width:1100px;margin:0 auto;padding:6px 14px;white-space:nowrap}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-size:15px;padding:10px 10px;border-radius:6px}nav a:hover{background:var(--panel)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+header{max-width:860px;margin:0 auto;padding:44px 20px 0}
+.lead{font-size:19px;color:var(--mut);max-width:62ch}
+</style>
+<nav aria-label="Sections"><div class="scroll">
+<a href="#forces">Four forces</a><a href="#airfoil">Airfoil &amp; pressure</a><a href="#energy">Energy &amp; Bernoulli</a><a href="#drag">Drag &amp; efficiency</a><a href="#axes">Three axes</a><a href="#stability">CG &amp; stability</a><a href="#controls">Control surfaces</a><a href="#turning">Turning</a><a href="#aoa">Angle of attack &amp; stall</a><a href="#case">Integrated case</a><a href="#sources">Sources</a>
+</div></nav>
+
+<header>
+<h1>Introduction to aerospace engineering</h1>
+<p class="lead">Flight basics and aerodynamics, then flight dynamics: why an aircraft stays in the air, what it costs in drag, and how the same forces are used to balance and steer it.</p>
+</header>
+
+<main>
+<style>
+#f1 svg{max-height:420px}
+.fx{stroke-width:7;stroke-linecap:round;marker-end:url(#ah)}
+</style>
+<figure id="f1">
+<svg id="forcesSvg" viewBox="0 0 800 400" role="img" aria-label="Aircraft in flight with lift up, weight down, thrust forward and drag backward">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc3f2"/><stop offset="1" stop-color="#d9ecfb"/></linearGradient>
+</defs>
+<rect width="800" height="400" fill="url(#sky)" rx="8"/>
+<g id="clouds" fill="#fff" opacity=".85"></g>
+<g id="plane" transform="translate(400,200)">
+ <path d="M-170,6 C-150,-14 -60,-20 110,-18 C150,-17 178,-8 186,4 C178,16 150,22 110,22 L-130,22 C-150,22 -166,16 -170,6 Z" fill="#f4f6f8" stroke="#2b2f36" stroke-width="2"/>
+ <path d="M-150,0 L-188,-62 L-168,-62 L-120,-4 Z" fill="#dfe3e8" stroke="#2b2f36" stroke-width="2"/>
+ <path d="M-152,8 L-196,14 L-190,22 L-140,18 Z" fill="#cfd5dc" stroke="#2b2f36" stroke-width="2"/>
+ <path d="M-40,6 L20,6 L-30,58 L-62,58 Z" fill="#cfd5dc" stroke="#2b2f36" stroke-width="2"/>
+ <ellipse cx="-12" cy="40" rx="30" ry="11" fill="#9aa3ad" stroke="#2b2f36" stroke-width="2"/>
+ <g fill="#4b6b8f"><circle cx="150" cy="-2" r="4"/><circle cx="100" cy="-6" r="3"/><circle cx="80" cy="-6" r="3"/><circle cx="60" cy="-6" r="3"/><circle cx="40" cy="-6" r="3"/><circle cx="20" cy="-6" r="3"/><circle cx="0" cy="-6" r="3"/><circle cx="-20" cy="-6" r="3"/><circle cx="-40" cy="-6" r="3"/><circle cx="-60" cy="-6" r="3"/><circle cx="-80" cy="-6" r="3"/><circle cx="-100" cy="-6" r="3"/></g>
+ <circle cx="-14" cy="6" r="9" fill="#fff" stroke="#111" stroke-width="2"/><path d="M-14,-3 A9,9 0 0 1 -5,6 L-14,6 Z M-14,15 A9,9 0 0 1 -23,6 L-14,6 Z" fill="#111"/>
+ <line id="aL" class="fx" x1="-14" y1="6" x2="-14" y2="-130" stroke="#1d4ed8"/>
+ <line id="aW" class="fx" x1="-14" y1="6" x2="-14" y2="142" stroke="#c62828"/>
+ <line id="aT" class="fx" x1="186" y1="4" x2="300" y2="4" stroke="#1b7f3b"/>
+ <line id="aD" class="fx" x1="-196" y1="4" x2="-310" y2="4" stroke="#b45309"/>
+ <text id="tL" x="2" y="-112" font-size="22" font-weight="700" style="fill:#1d4ed8">Lift</text>
+ <text id="tW" x="2" y="136" font-size="22" font-weight="700" style="fill:#c62828">Weight</text>
+ <text id="tT" x="232" y="-10" font-size="22" font-weight="700" style="fill:#1b7f3b">Thrust</text>
+ <text id="tD" x="-300" y="-10" font-size="22" font-weight="700" style="fill:#b45309">Drag</text>
+</g>
+<text id="fState" x="20" y="384" font-size="18" style="fill:#14202e">Steady, level flight: thrust = drag, lift = weight</text>
+</svg>
+<div class="ctl">
+<label>Thrust <input id="sT" type="range" min="40" max="160" value="100"></label>
+<label>Lift <input id="sL" type="range" min="40" max="160" value="100"></label>
+<button id="fReset">Reset to steady flight</button>
+</div>
+<figcaption><b>Figure 1. The four forces of flight.</b> Drag and weight are fixed at 100; move thrust and lift to see what the aircraft does. The black-and-white symbol is the centre of gravity, where weight acts. When the forces balance, speed and altitude stay constant.</figcaption>
+</figure>
+
+<h2>Part I · The basics of flight and aerodynamics</h2>
+
+<h3 id="forces">The four forces of flight</h3>
+<p>An aircraft in the air is acted on by four forces. <b>Weight</b> is the pull of gravity, acting straight down through the <b>centre of gravity</b>. <b>Lift</b> is the aerodynamic force produced mainly by the wings, acting perpendicular to the oncoming airflow. <b>Thrust</b> is the forward force produced by the engines, and <b>drag</b> is the aerodynamic resistance that acts backwards, parallel to the oncoming airflow and opposite to the motion. Intuition already contains all four: gravity pulls the aircraft down, air friction slows it, the engines push it forward and the air flowing past the wings pushes it up. The engines generate thrust and the wings generate lift.</p>
+<p>The forces interact in pairs. In the horizontal direction thrust adds speed and drag removes it; in the vertical direction lift holds the aircraft up and weight pulls it down. This is Newton's laws applied to an aircraft: a body keeps a constant velocity when the net force on it is zero (first law), and accelerates in the direction of any net force (second law). In <b>steady, unaccelerated flight</b>, such as a cruise at a constant 30,000 ft and a constant 500 mph, both pairs must balance exactly. A useful analogy is a bank account whose balance is the aircraft's speed: the balance stays flat only if deposits (thrust) equal withdrawals (drag). If thrust exceeds drag the aircraft accelerates, if drag exceeds thrust it slows down. In the same way, if lift equals weight the aircraft holds its altitude, and any imbalance makes it climb or descend.</p>
+<div class="eq">$$\text{Steady level flight:}\qquad T = D$$ $$L = W$$ $$\sum \vec F = m\vec a = 0$$</div>
+<p>Both lift and drag grow with the <b>dynamic pressure</b> of the airflow, which depends on air density and on the square of speed. Engineers therefore express them through dimensionless <b>coefficients</b> that capture the effect of shape and attitude, multiplied by the dynamic pressure and the wing area <i>S</i>. At the same angle of attack, doubling the speed multiplies both forces by four, while flying higher, where the air is thinner, reduces them.</p>
+<div class="eq">$$L = \tfrac12\,\rho V^2 S\,C_L$$ $$D = \tfrac12\,\rho V^2 S\,C_D$$ $$q = \tfrac12\,\rho V^2$$</div>
+
+<h3 id="airfoil">Airfoil basics and pressure</h3>
+<p>A flat hand held out of the window of a moving car shows how a surface creates lift. Held perfectly flat and parallel to the road, it slices through the air. Tilted with the front edge up, it is pushed back, which is drag, but it is also pushed upward. The tilted hand deflects the oncoming air downward, and by Newton's third law the air pushes the hand upward with an equal and opposite force: that upward force is <b>lift</b>. Tilting the front edge down reverses the effect and pushes the hand down. The total aerodynamic force on the surface is conventionally split into two components: lift, perpendicular to the oncoming air, and drag, parallel to it.</p>
+<figure>
+<svg viewBox="0 0 760 300" role="img" aria-label="A tilted plate deflects air downward; the resulting force splits into lift and drag">
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<g stroke="#1d4ed8" stroke-width="2.5" fill="none" marker-end="url(#ah2)" opacity=".8">
+<path d="M20,90 H240 Q330,92 420,140 L560,206"/><path d="M20,130 H250 Q330,134 400,170 L530,232"/><path d="M20,170 H260 Q320,176 380,200 L500,252"/><path d="M20,210 H300 Q360,214 420,236 L520,268"/><path d="M20,60 H300 Q420,62 520,100 L640,140"/>
+</g>
+<line x1="290" y1="128" x2="470" y2="186" stroke="#2b2f36" stroke-width="10" stroke-linecap="round"/>
+<g stroke-width="5" marker-end="url(#ah2)" stroke-linecap="round">
+<line x1="380" y1="157" x2="440" y2="40" stroke="#6d28d9"/>
+<line x1="380" y1="157" x2="380" y2="44" stroke="#1d4ed8" stroke-dasharray="2 0"/>
+<line x1="380" y1="157" x2="444" y2="157" stroke="#b45309"/>
+</g>
+<line x1="380" y1="44" x2="440" y2="40" stroke="#888" stroke-dasharray="4 4"/><line x1="444" y1="157" x2="440" y2="40" stroke="#888" stroke-dasharray="4 4"/>
+<text x="450" y="38" font-size="18" style="fill:var(--vio)" font-weight="700">total aerodynamic force</text>
+<text x="372" y="124" font-size="17" text-anchor="end" style="fill:var(--acc)" font-weight="700">lift ⟂ wind</text>
+<text x="452" y="176" font-size="18" style="fill:var(--amb)" font-weight="700">drag ∥ wind</text>
+<text x="24" y="40" font-size="17">oncoming air (relative wind)</text>
+<text x="520" y="290" font-size="17">air deflected downward</text>
+</svg>
+<figcaption><b>Figure 2. Lift as a reaction.</b> A tilted surface turns the airflow downward; the air reacts by pushing the surface up and back. The force is resolved into lift, perpendicular to the relative wind, and drag, parallel to it.</figcaption>
+</figure>
+<p>Aircraft wings are not flat plates: their cross-section is an <b>airfoil</b>, a streamlined teardrop-like shape that is typically curved on top and flatter underneath. Its main geometric elements are the rounded <b>leading edge</b> at the front and the sharp <b>trailing edge</b> at the back; the straight line joining them is the <b>chord line</b>, and the line midway between the upper and lower surfaces is the <b>mean camber line</b>, whose curvature is the <b>camber</b>. The direction of the oncoming air relative to the wing is the <b>relative wind</b>, and the angle between the chord line and the relative wind is the <b>angle of attack</b>, α.</p>
+<figure>
+<svg viewBox="0 0 720 320" role="img" aria-label="Labelled airfoil: leading edge, trailing edge, chord line, camber line, angle of attack and relative wind">
+<defs><marker id="ah3" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<g transform="translate(20,40) rotate(9,60,150)">
+<path d="M559.0,149.8 L557.0,149.5 L553.8,148.9 L549.6,148.1 L544.4,147.0 L538.2,145.8 L531.1,144.3 L523.1,142.7 L514.4,140.9 L504.8,138.9 L494.5,136.8 L483.6,134.6 L472.1,132.3 L460.1,130.0 L447.5,127.6 L434.5,125.2 L421.1,122.9 L407.4,120.6 L393.4,118.4 L379.2,116.4 L364.8,114.4 L350.2,112.6 L335.6,111.0 L320.9,109.5 L306.3,108.3 L291.7,107.3 L277.2,106.5 L262.9,105.9 L248.7,105.6 L234.8,105.6 L221.2,105.8 L207.9,106.2 L194.9,106.9 L182.4,107.9 L170.2,109.1 L158.6,110.5 L147.4,112.1 L136.8,113.9 L126.7,115.9 L117.3,118.1 L108.5,120.4 L100.3,122.9 L92.9,125.4 L86.1,128.1 L80.1,130.8 L74.8,133.6 L70.3,136.3 L66.6,139.1 L63.7,141.8 L61.6,144.5 L60.4,147.1 L60.0,149.6 L60.5,151.9 L61.8,154.1 L64.0,156.2 L67.1,158.0 L71.0,159.7 L75.9,161.1 L81.6,162.4 L88.1,163.3 L95.5,164.1 L103.8,164.6 L112.8,164.8 L122.7,164.8 L133.4,164.6 L144.8,164.2 L157.0,163.5 L169.8,162.6 L183.4,161.6 L197.5,160.4 L212.3,159.1 L227.6,157.7 L243.3,156.2 L259.4,154.7 L275.9,153.1 L292.7,151.6 L309.7,150.2 L326.7,148.8 L343.8,147.5 L360.9,146.4 L377.8,145.5 L394.4,144.7 L410.7,144.1 L426.6,143.7 L441.9,143.4 L456.6,143.4 L470.6,143.6 L483.8,143.9 L496.1,144.3 L507.5,144.9 L517.9,145.6 L527.2,146.3 L535.4,147.0 L542.4,147.7 L548.3,148.4 L553.0,149.0 L556.5,149.5 L558.8,149.8 L559.9,150.0 L559.8,150.0Z" fill="#e6ebf2" stroke="#2b2f36" stroke-width="2"/>
+<line x1="60" y1="150" x2="560" y2="150" stroke="#c62828" stroke-width="2" stroke-dasharray="8 5"/>
+<path d="M60,150 L65.0,148.7 L89.6,145.1 L114.2,141.9 L138.9,139.0 L163.5,136.5 L188.1,134.3 L212.7,132.6 L237.4,131.2 L262.0,130.2 L286.6,129.6 L311.2,129.4 L335.9,129.6 L360.5,130.1 L385.1,131.2 L409.7,132.6 L434.3,134.4 L459.0,136.6 L483.6,139.2 L508.2,142.3 L532.8,145.7 L560,150" fill="none" stroke="#1b7f3b" stroke-width="2.5"/>
+<circle cx="60" cy="150" r="5" fill="#111"/><circle cx="560" cy="150" r="5" fill="#111"/>
+</g>
+<line x1="80" y1="190" x2="600" y2="190" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="3 5"/>
+<path d="M200,190 A120,120 0 0 1 198.5,208.8" fill="none" stroke="#111" stroke-width="2"/>
+<text x="208" y="207" font-size="20" font-style="italic">α</text>
+<g stroke="#1d4ed8" stroke-width="3" marker-end="url(#ah3)"><line x1="10" y1="40" x2="120" y2="40"/><line x1="10" y1="66" x2="120" y2="66"/></g>
+<text x="130" y="58" font-size="17" style="fill:var(--acc)">relative wind</text>
+<g stroke="#888" stroke-width="1.2"><line x1="420" y1="132" x2="372" y2="196"/><line x1="290" y1="150" x2="331" y2="207"/><line x1="160" y1="276" x2="216" y2="224"/><line x1="470" y1="292" x2="465" y2="253"/></g>
+<text x="20" y="168" font-size="17">leading edge</text>
+<text x="584" y="274" font-size="17">trailing edge</text>
+<text x="420" y="126" font-size="17">upper surface (curved)</text>
+<text x="200" y="144" font-size="17" style="fill:var(--grn)">mean camber line</text>
+<text x="70" y="294" font-size="17">lower surface</text>
+<text x="430" y="310" font-size="17" style="fill:var(--red)">chord line</text>
+<text x="606" y="196" font-size="15" style="fill:var(--acc)">wind</text>
+</svg>
+<figcaption><b>Figure 3. Anatomy of an airfoil.</b> The angle of attack α is measured between the chord line and the relative wind, not between the wing and the horizon.</figcaption>
+</figure>
+<p>When the airflow meets the wing it divides into a stream that passes over the curved upper surface and one that passes underneath. The curvature and the angle of the wing force the upper stream to accelerate much more than the lower one, so the air over the top moves significantly faster. A common textbook explanation claims that the two streams must reach the trailing edge at the same time, and that the upper stream speeds up because its path is longer. This <b>equal transit time</b> idea is wrong: the two streams do not meet again at the trailing edge, and in fact the upper air arrives well before the lower air, as wind-tunnel smoke pulses show (and as the pulse lines in Figure 4 reproduce). The speed difference is real, but its cause is the shape and angle of the wing, which turn the flow downward and make it curve around the upper surface.</p>
+<p>Faster air means lower pressure. On the upper surface the fast flow creates a zone of <b>low pressure</b>, while underneath the slower air keeps a relatively <b>higher pressure</b>. Pressure acts perpendicular to every bit of surface, so a weaker push down on the top and a stronger push up on the bottom leave a net upward force: lift. The two explanations, deflection of air downward (Newton) and a pressure difference (Bernoulli), are not competing theories but two descriptions of the same flow: the pressure field is what turns the air downward, and the reaction to that turning is the lift on the wing. Engineers describe local pressure with the <b>pressure coefficient</b>, which is zero in the undisturbed stream, positive where the air has slowed and negative where it has sped up; most of the lift of a typical wing comes from the suction on the upper surface.</p>
+<div class="eq">$$C_p = \frac{p - p_\infty}{\tfrac12\rho V_\infty^2} = 1 - \left(\frac{V}{V_\infty}\right)^2$$</div>
+<style>
+#flowWrap{position:relative}
+#flowLeg{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:8px}
+#flowLeg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+#clChart{margin-top:12px}
+</style>
+<figure>
+<div id="flowWrap"><canvas id="flow" width="900" height="460" aria-label="Animated airflow around an airfoil"></canvas></div>
+<div class="ctl">
+<label>Angle of attack <input id="sA" type="range" min="-4" max="20" step="0.5" value="5"> <b id="aV">5°</b></label>
+<button id="bPress" aria-pressed="true">Pressure colours</button>
+<button id="bPulse" aria-pressed="true">Smoke pulses</button>
+<button id="bPlay" aria-pressed="false">Pause</button>
+</div>
+<div id="flowLeg"><span><i style="background:#3b6fd8"></i>low pressure (fast air)</span><span><i style="background:#d9534f"></i>high pressure (slow air)</span><span><i style="background:#f2b705"></i>smoke pulse released at the same instant</span><span><i style="background:#a0a6b0"></i>separated, turbulent flow</span></div>
+<div class="read" id="flowRead"></div>
+<svg id="clChart" viewBox="0 0 640 220" role="img" aria-label="Lift coefficient against angle of attack"></svg>
+<figcaption><b>Figure 4. Airflow around a wing section (animation).</b> Particles follow a potential-flow solution around a cambered airfoil (a Joukowski section) with the trailing-edge (Kutta) condition. Watch the yellow pulse lines: the part that passes over the top reaches the trailing edge first and the two halves never meet again. Above about 15° the flow separates from the upper surface, which potential flow cannot predict, so the separated region is drawn schematically. The lift readout and the chart use typical wind-tunnel values for a 4 % cambered section.</figcaption>
+</figure>
+
+<h3 id="energy">Energy and fluid dynamics: Bernoulli's principle</h3>
+<p><b>Bernoulli's principle</b> states that when a fluid moves faster its pressure drops, and when it moves slower its pressure rises. It follows from the <b>conservation of energy</b>: energy cannot be created or destroyed, only transferred. A parcel of air flowing along a streamline carries a fixed total amount of mechanical energy, split between two accounts: <b>kinetic energy</b>, which depends on how fast the air is moving, and <b>pressure energy</b>, which measures how hard it is pushing. Think of a fixed portfolio of $100. If the air flowing over the curved top of the wing speeds up so that its kinetic energy rises from $40 to $70, its pressure energy must fall from $60 to $30 for the total to remain $100. Formally, for steady, incompressible flow without losses, the sum of the static pressure and the dynamic pressure is constant along a streamline and equals the <b>total (stagnation) pressure</b>.</p>
+<div class="eq">$$p + \tfrac12\rho V^2 = p_0 = \text{constant along a streamline}$$ $$A_1V_1 = A_2V_2$$</div>
+<p>The second relation is <b>continuity</b>, the conservation of mass: where a stream tube narrows the air must move faster to carry the same mass per second. A narrowing duct, called a <b>Venturi tube</b>, shows both laws at once: in the throat the air accelerates and its static pressure falls, and when the duct widens again the air slows and the pressure recovers. The flow over the upper surface of a wing behaves like the flow through the throat, because the streamlines crowd together above the curved surface.</p>
+<style>#venturi{aspect-ratio:900/400}</style>
+<figure>
+<canvas id="venturi" width="900" height="400" aria-label="Animated Venturi tube with pressure gauges and energy bars"></canvas>
+<figcaption><b>Figure 5. Bernoulli in a Venturi tube (animation).</b> The vertical columns are pressure gauges: the liquid height shows the static pressure. The bars follow the highlighted air parcel and split its fixed $100 of energy into pressure energy and kinetic energy: $60 + $40 at the inlet, $30 + $70 in the throat.</figcaption>
+</figure>
+<p>The opposite extreme occurs at the front of the wing. The stream of air that hits the dead centre of the leading edge comes to a complete stop for an instant before dividing to pass over or under: this is the <b>stagnation point</b>. With its kinetic energy at zero, its pressure energy rises to the full $100, so the stagnation point is the place of highest pressure on the whole body, pushing backward against it. That pressure is the origin of <b>pressure (form) drag</b>, but how much drag it finally produces depends on what happens at the back. On a blunt body the flow cannot follow the rear surface, separates and leaves a wide, low-pressure wake, so the high pressure at the front is not balanced and the drag is large. On a streamlined body the flow follows the tapering tail, the pressure recovers almost to its front value and most of the push on the nose is cancelled. That is why streamlining reduces drag so dramatically.</p>
+<figure>
+<svg viewBox="0 0 760 250" role="img" aria-label="Blunt plate with large wake versus streamlined body with small wake, stagnation points marked">
+<g fill="none" stroke="#1d4ed8" stroke-width="2" opacity=".75">
+<path d="M10,40 H150 Q200,40 220,30 Q260,20 330,24"/><path d="M10,80 H140 Q175,78 190,52 Q205,30 250,30 Q300,32 340,38"/><path d="M10,120 H150"/><path d="M10,160 H140 Q175,162 190,188 Q205,210 250,210 Q300,208 340,202"/><path d="M10,200 H150 Q200,200 220,210 Q260,220 330,216"/>
+<path d="M400,40 H560 Q620,40 700,40 H750"/><path d="M400,82 H480 Q520,70 580,74 Q660,84 750,100"/><path d="M400,120 H486"/><path d="M400,158 H480 Q520,170 580,166 Q660,156 750,140"/><path d="M400,200 H560 Q620,200 700,200 H750"/>
+</g>
+<rect x="150" y="50" width="16" height="140" fill="#2b2f36"/>
+<g fill="none" stroke="#999" stroke-width="2"><path d="M180,70 q30,-10 40,20 q10,30 -20,30 q-25,-2 -10,-25"/><path d="M200,150 q30,10 40,-12 q8,-26 -18,-24"/><path d="M250,100 q20,-14 34,6 q12,22 -12,26"/><path d="M290,140 q22,6 26,-12"/></g>
+<text x="196" y="64" font-size="15" style="fill:var(--mut)">wide low-pressure wake</text>
+<path d="M486,120 C486,95 520,82 560,84 C640,90 700,112 735,120 C700,128 640,150 560,156 C520,158 486,145 486,120 Z" fill="#e6ebf2" stroke="#2b2f36" stroke-width="2"/>
+<circle cx="150" cy="120" r="7" fill="#c62828"/><circle cx="486" cy="120" r="7" fill="#c62828"/>
+<text x="40" y="240" font-size="16">Blunt plate: large pressure drag</text>
+<text x="430" y="240" font-size="16">Streamlined body: pressure recovers</text>
+<text x="140" y="112" font-size="15" text-anchor="end" style="fill:var(--red)">stagnation point</text>
+<text x="380" y="112" font-size="15" style="fill:var(--red)">V = 0, p = p₀</text>
+</svg>
+<figcaption><b>Figure 6. Stagnation point and pressure drag.</b> In both cases the air stops at the red point and its pressure reaches the maximum. Only the blunt body leaves a large wake that fails to push back on the rear surface.</figcaption>
+</figure>
+
+<h3 id="drag">Drag and aerodynamic efficiency</h3>
+<p>Drag comes in two main families. <b>Parasite drag</b> is the physical resistance of the air against the shape and surface of the aircraft. It includes <b>form (pressure) drag</b> from the pressure imbalance just described, <b>skin-friction drag</b> from the air rubbing along the surfaces inside the thin boundary layer, and <b>interference drag</b> where components such as wing and fuselage meet. Parasite drag grows with the square of speed: fly faster and the aircraft hits the air harder and more often.</p>
+<p>The second family, <b>induced drag</b>, is an unavoidable tax that the aircraft pays for producing lift. In business terms, lift is the revenue the factory generates and induced drag is the cost of the raw materials needed to produce it. Physically, the high-pressure air below the wing tries to flow around the wingtips into the low-pressure region above, so the airflow rolls up into two powerful <b>wingtip vortices</b> that trail behind the aircraft. The vortices push the air behind the wing downward (<b>downwash</b>), which tilts the local airflow and with it the lift vector slightly backward; the backward component of that tilted lift is the induced drag. A wing that must produce more lift, because the aircraft is heavier or is turning, deflects more air and pays more induced drag. At low speed the wing has to work harder, at a higher angle of attack, to produce the same lift, so induced drag is largest when the aircraft flies slowly and falls as speed rises. Long, slender wings, with a high <b>aspect ratio</b> (span squared divided by area), and wingtip devices such as winglets reduce it, which is why gliders and modern airliners have long wings.</p>
+<figure>
+<img src="media/nasa_wingtip_vortex.jpg" alt="Coloured smoke rising from the ground rolls into a huge spiral vortex behind the wingtip of a crop-duster aircraft" width="960" height="781" loading="lazy">
+<div style="height:10px"></div>
+<video src="media/gem_wingtip_vortex.mp4" poster="media/gem_wingtip_vortex.jpg" data-auto loop muted playsinline controls preload="none" width="1280" height="720" aria-label="Agricultural aircraft flying through orange smoke that rolls up into spirals behind both wingtips"></video>
+<figcaption><b>Figure 7. Wingtip vortices made visible.</b> Top: NASA wake-vortex study at Wallops Island, where coloured smoke rising from the ground is caught by the vortex trailing from the wingtip of an agricultural aircraft (photo: NASA Langley Research Center, public domain). Bottom: a recreation of the same experiment in motion; the smoke rolls up into one spiral behind each wingtip. AI-generated clip (Google Gemini), illustrative.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 760 270" role="img" aria-label="Front view of a wing with tip vortices and downwash, and side view of an airfoil whose lift is tilted back producing induced drag">
+<defs><marker id="ah4" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<text x="20" y="26" font-size="16" font-weight="700">Front view (from behind the wing)</text>
+<rect x="60" y="96" width="280" height="10" rx="5" fill="#2b2f36"/><ellipse cx="200" cy="101" rx="22" ry="18" fill="#e6ebf2" stroke="#2b2f36" stroke-width="2"/>
+<g fill="none" stroke="#6d28d9" stroke-width="2.5"><path d="M60,101 m-26,0 a26,26 0 1 1 26,26 a18,18 0 1 1 -14,-30 a10,10 0 1 1 8,14" marker-end="url(#ah4)"/><path d="M340,101 m26,0 a26,26 0 1 0 -26,26 a18,18 0 1 0 14,-30 a10,10 0 1 0 -8,14" marker-end="url(#ah4)"/></g>
+<g stroke="#1d4ed8" stroke-width="3" marker-end="url(#ah4)"><line x1="120" y1="140" x2="120" y2="190"/><line x1="200" y1="140" x2="200" y2="196"/><line x1="280" y1="140" x2="280" y2="190"/><line x1="22" y1="190" x2="22" y2="150"/><line x1="378" y1="190" x2="378" y2="150"/></g>
+<text x="135" y="225" font-size="15" style="fill:var(--acc)">downwash behind the wing</text><text x="0" y="215" font-size="14" style="fill:var(--acc)">upwash</text>
+<text x="40" y="58" font-size="15" style="fill:var(--vio)">tip vortex</text><text x="300" y="58" font-size="15" style="fill:var(--vio)">tip vortex</text>
+<text x="440" y="26" font-size="16" font-weight="700">Side view</text>
+<path d="M450,150 C450,135 480,128 520,128 C580,130 640,142 690,150 C640,154 580,160 520,160 C480,160 450,158 450,150 Z" fill="#e6ebf2" stroke="#2b2f36" stroke-width="2"/>
+<g stroke-width="3" marker-end="url(#ah4)" stroke-linecap="round">
+<line x1="560" y1="146" x2="560" y2="50" stroke="#9aa3ad" stroke-dasharray="6 5"/>
+<line x1="560" y1="146" x2="536" y2="52" stroke="#1d4ed8"/>
+<line x1="560" y1="146" x2="530" y2="146" stroke="#b45309"/>
+<line x1="420" y1="220" x2="520" y2="220" stroke="#9aa3ad"/>
+<line x1="520" y1="226" x2="640" y2="252" stroke="#1d4ed8"/>
+</g>
+<text x="566" y="62" font-size="14" style="fill:#9aa3ad">lift with no downwash</text>
+<text x="468" y="48" font-size="15" style="fill:var(--acc)">actual lift</text>
+<text x="452" y="182" font-size="15" style="fill:var(--amb)">induced drag</text>
+<text x="420" y="210" font-size="14" style="fill:var(--mut)">free stream</text><text x="560" y="266" font-size="14" style="fill:var(--acc)">local flow tilted down</text>
+</svg>
+<figcaption><b>Figure 8. Where induced drag comes from.</b> Air spilling around the tips forms vortices that push the air behind the wing downward. The wing meets air that is tilted down, so its lift tilts backward; the backward part is induced drag.</figcaption>
+</figure>
+<p>The two drag families respond to speed in opposite ways. Flying faster increases parasite drag, while flying slower increases induced drag. Adding them gives the <b>total drag curve</b>, which is high at both extremes and lowest at an intermediate speed: a U-shape, often called the <b>drag bucket</b>. The aerodynamic description uses the <b>drag polar</b>, in which the drag coefficient is a zero-lift part plus a part that grows with the square of the lift coefficient, with <i>e</i> the span efficiency factor and <i>AR</i> the aspect ratio.</p>
+<div class="eq">$$C_D = C_{D0} + k\,C_L^{2},\quad k=\frac{1}{\pi e\,AR}$$ $$D = \underbrace{\tfrac12\rho V^2 S\,C_{D0}}_{\text{parasite}\;\propto V^2} + \underbrace{\frac{2kW^2}{\rho V^2 S}}_{\text{induced}\;\propto W^2/V^2}$$</div>
+<p>Total drag is what the engines must overcome, so it is directly the operating cost, in fuel burned per unit of time, of keeping the aircraft in the air. A pilot who wants to fly as far as possible on one tank wants the bottom of the U, the speed of minimum drag, where parasite and induced drag are exactly equal. In finance this is the production volume that minimises total fixed-plus-variable cost. Because lift equals weight, minimum drag is the same condition as the <b>maximum lift-to-drag ratio</b>, (L/D)<sub>max</sub>, the single most important measure of aerodynamic efficiency. Lowering the weight, for example by dropping cargo, reduces the lift needed and therefore the induced-drag tax: the whole induced curve falls, minimum drag falls and the best speed moves lower, while the value of (L/D)<sub>max</sub> itself depends only on the shape of the aircraft and does not change.</p>
+<div class="eq">$$D_{\min}\;\text{where}\;D_{\text{par}} = D_{\text{ind}}$$ $$\left(\frac{L}{D}\right)_{\max} = \frac{1}{2\sqrt{k\,C_{D0}}}$$ $$V_{md} = \sqrt{\frac{2W}{\rho S}}\left(\frac{k}{C_{D0}}\right)^{1/4}$$</div>
+<p>One refinement: (L/D)<sub>max</sub> gives the best range for a propeller aircraft, whose fuel flow is roughly proportional to power. A jet's fuel flow is roughly proportional to thrust, and range is distance per fuel, so the best-range speed of a jet lies about 32 % above the minimum-drag speed (the condition of maximum √C<sub>L</sub>/C<sub>D</sub>), while the minimum-drag speed gives the jet its maximum endurance, the longest time aloft.</p>
+<style>#dragSvg{aspect-ratio:700/380}</style>
+<figure>
+<svg id="dragSvg" viewBox="0 0 700 380" role="img" aria-label="Drag against speed: parasite, induced and total drag curves"></svg>
+<div class="ctl"><label>Aircraft weight <input id="sW" type="range" min="50" max="78" step="1" value="70"> <b id="wV">70 t</b></label></div>
+<div class="read" id="dragRead"></div>
+<figcaption><b>Figure 9. The drag bucket (interactive).</b> Illustrative numbers for an A320-class airliner at sea level (wing area 122.6 m², C<sub>D0</sub> = 0.022, aspect ratio 9.5, e = 0.8). Reduce the weight to see the cargo-drop case: induced drag and minimum drag fall and the best speed moves left, but (L/D)<sub>max</sub> stays the same.</figcaption>
+</figure>
+
+<h2>Part II · Flight dynamics: how aircraft balance and steer</h2>
+<p>Knowing why an aircraft stays in the air is not enough: the same lift and drag forces must be manipulated so that the aircraft does not flip over and can be pointed toward a destination. Without control, a fast machine is useless, which is why balance and steering come before propulsion in a logical study of flight.</p>
+
+<h3 id="axes">The three axes of rotation</h3>
+<p>A car moves on a flat road and only steers left and right. An aircraft operates in full three-dimensional space and can rotate in three distinct ways. Pointing the nose up or down is <b>pitch</b>; swinging the nose left or right is <b>yaw</b>; rotating the body around itself, as in a barrel roll, is <b>roll</b>. Because the aircraft is not attached to the ground, it rotates freely, and all three rotations take place about axes that intersect at the <b>centre of gravity (CG)</b>, the point where the whole weight can be considered to act. The CG behaves like the fulcrum of a three-dimensional seesaw.</p>
+<p>Each motion has its own axis through the CG. The <b>longitudinal axis</b> runs from nose to tail, and rotation around it is roll: holding a toy aircraft by its nose and tail and twisting it makes it roll. The <b>lateral axis</b> runs from wingtip to wingtip, and rotation around it is pitch. The <b>vertical axis</b> runs straight from top to bottom, and rotation around it is yaw.</p>
+<style>
+#lab{position:relative;aspect-ratio:16/9;background:linear-gradient(light-dark(#e9f2fb,#16202b),light-dark(#fbfdff,#121417));border-radius:6px;overflow:hidden}
+#lab canvas{width:100%;height:100%}
+#labMsg{font-size:15px;margin-top:10px;min-height:3em}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:8px}.key i{display:inline-block;width:22px;height:4px;vertical-align:4px;margin-right:6px;border-radius:2px}
+</style>
+<figure>
+<div id="lab" aria-label="3D aircraft that can pitch, roll and yaw"><p id="labFallback" style="padding:20px">Loading the 3D model…</p></div>
+<div class="btns" id="labBtns">
+<button data-m="pitch">Pitch up (elevator)</button>
+<button data-m="roll">Roll right (ailerons)</button>
+<button data-m="yaw">Yaw right (rudder)</button>
+<button data-m="adverse">Roll right, no rudder</button>
+<button data-m="coord">Roll right with rudder</button>
+<button id="bAxes" aria-pressed="true">Show axes</button>
+</div>
+<div class="key"><span><i style="background:#d32f2f"></i>longitudinal axis (roll)</span><span><i style="background:#2e9d4f"></i>lateral axis (pitch)</span><span><i style="background:#2563eb"></i>vertical axis (yaw)</span><span><i style="background:#f59e0b"></i>ailerons</span><span><i style="background:#8b5cf6"></i>elevator</span><span><i style="background:#14b8a6"></i>rudder</span></div>
+<p id="labMsg" aria-live="polite">Choose a manoeuvre. Drag on the model to look at it from another side.</p>
+<figcaption><b>Figure 10. The three axes and the primary controls (3D animation).</b> All three axes cross at the centre of gravity. Each button deflects one set of control surfaces and shows the rotation it produces; the last two compare a roll with and without rudder (adverse yaw, explained below).</figcaption>
+</figure>
+
+<h3 id="stability">Centre of gravity and stability</h3>
+<p><b>Weight</b> pulls straight down through the centre of gravity, but the <b>lift</b> of the wings does not necessarily act at that same point. It acts at the <b>centre of lift</b> (centre of pressure), which on a conventional aircraft is usually slightly behind the CG. Treat the fuselage as a lever or seesaw: with the CG near the front pulling down and the lift slightly behind it pushing up, the two forces create a turning moment that naturally pitches the <b>nose down</b>. The CG position therefore matters: stacking heavy cargo near the tail shifts the CG backward, pulls the tail down and pitches the nose up.</p>
+<p>Engineers design aircraft to be slightly nose-heavy on purpose, for safety. If an engine fails or the aircraft slows down too much, a nose-heavy aircraft naturally dips its nose and picks up speed again, rather than tilting up and stalling like a falling leaf. To keep the aircraft level against that nose-down tendency, a small upside-down wing is placed at the very back: the <b>horizontal stabilizer</b> on the tail. Instead of producing upward lift, it pushes the tail <b>down</b> just enough to hold the nose up in balance.</p>
+<p>This balance has a cost. The tail's downward push acts like extra weight, so the main wings must produce more lift than the weight alone, and more lift means more induced drag and more fuel. An aircraft loaded with too much cargo in the nose is overly nose-heavy, the tail must push down even harder, and the efficiency loss grows, exactly like carrying unnecessary overhead on a balance sheet.</p>
+<p>The opposite case is dangerous. If the CG is loaded <b>behind</b> the centre of lift (tail-heavy) and a gust pushes the nose slightly upward, nothing restores it: the heavy tail keeps pulling the nose further and further up, an unstable feedback loop similar to an over-leveraged position spiralling out of control, until the wings exceed their critical angle and stall. Formally, the aircraft is <b>statically stable</b> in pitch when the CG lies ahead of the <b>neutral point</b>, the aerodynamic centre of the whole aircraft including the tail; the distance between them, as a fraction of the mean wing chord, is the <b>static margin</b>. This is why every flight has a weight-and-balance calculation with forward and aft CG limits.</p>
+<div class="eq">$$\text{Static margin}\;\;SM = \frac{x_{NP} - x_{CG}}{\bar c}$$ $$SM > 0:\ \text{stable},\quad SM < 0:\ \text{unstable}$$</div>
+<style>#stabSvg{aspect-ratio:760/330}</style>
+<figure>
+<svg id="stabSvg" viewBox="0 0 760 330" role="img" aria-label="Side view of an aircraft balanced on its centre of gravity with lift, weight and tail force"></svg>
+<div class="ctl">
+<label>CG position <input id="sCG" type="range" min="0" max="100" value="35"></label>
+<button id="bGust">Gust: nose up 5°</button>
+</div>
+<div class="read" id="stabRead"></div>
+<figcaption><b>Figure 11. Balance and stability (interactive).</b> Slide the CG from forward to aft. The tail force needed to balance the aircraft changes, and so does the total lift the wing must produce. Press the gust button: with the CG ahead of the neutral point (N) the nose returns; behind it the pitch-up runs away.</figcaption>
+</figure>
+
+<h3 id="controls">Aerodynamic control surfaces</h3>
+<p>The pilot steers the aircraft about its three axes with <b>control surfaces</b>, hinged flaps on the back edges of the wings and tail that tilt up and down (or left and right). Each works like the hand out of the car window: deflecting a surface changes the <b>camber</b> of that part of the wing or tail. When the flap tilts <b>down</b>, the section becomes more curved, turns more air downward and produces <b>more lift</b>. When the flap tilts <b>up</b>, it reduces the curve, the wind strikes its upper side and that section produces <b>less lift</b>, or even a downward force.</p>
+<figure>
+<svg viewBox="0 0 760 300" role="img" aria-label="Wing section with the trailing-edge flap neutral, deflected down and deflected up">
+<defs><marker id="ah5" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<defs><g id="sec">
+<path d="M40,0 C40,-16 70,-24 120,-24 C190,-23 250,-14 290,-6 L290,6 C250,8 190,10 120,10 C70,10 40,8 40,0 Z" fill="#e6ebf2" stroke="#2b2f36" stroke-width="2"/>
+</g></defs>
+<g transform="translate(20,60)"><use href="#sec"/><path d="M292,-6 L380,-1 L292,6 Z" fill="#f59e0b" stroke="#2b2f36" stroke-width="2"/><circle cx="292" cy="0" r="3"/><text x="440" y="5" font-size="17">neutral: flap in line with the wing</text></g>
+<g transform="translate(20,155)"><use href="#sec"/><path d="M292,-6 L374,24 L292,6 Z" fill="#f59e0b" stroke="#2b2f36" stroke-width="2"/><circle cx="292" cy="0" r="3"/><line x1="170" y1="-26" x2="170" y2="-76" stroke="#1d4ed8" stroke-width="5" marker-end="url(#ah5)"/><text x="440" y="5" font-size="17">flap down: more camber, <tspan font-weight="700" style="fill:var(--acc)">more lift</tspan></text></g>
+<g transform="translate(20,255)"><use href="#sec"/><path d="M292,-6 L374,-34 L292,6 Z" fill="#f59e0b" stroke="#2b2f36" stroke-width="2"/><circle cx="292" cy="0" r="3"/><line x1="170" y1="-26" x2="170" y2="-46" stroke="#1d4ed8" stroke-width="5" marker-end="url(#ah5)"/><text x="440" y="5" font-size="17">flap up: less camber, <tspan font-weight="700" style="fill:var(--red)">less lift</tspan></text></g>
+<text x="20" y="22" font-size="15" style="fill:var(--mut)">leading edge on the left, hinged surface (orange) at the trailing edge</text>
+</svg>
+<figcaption><b>Figure 12. How a hinged control surface works.</b> Deflecting the trailing-edge surface changes the effective camber of the section, and with it the lift that section produces. Arrow length indicates lift.</figcaption>
+</figure>
+<p>For <b>pitch</b>, the hinged flap on the horizontal tail is the <b>elevator</b>. When the pilot pulls back on the control stick, the elevator tilts <b>up</b>; the rushing wind strikes it and pushes the tail <b>down</b>, which pivots the aircraft around its centre of gravity and pitches the nose <b>up</b>. Pushing the stick forward does the reverse. For <b>yaw</b>, the hinged flap on the vertical fin is the <b>rudder</b>, which, as on a boat, swings left or right; the pilot moves it with the foot pedals, and right rudder pushes the tail left and swings the nose right.</p>
+<figure>
+<img src="media/tail_components.webp" alt="Tail of a glider with labelled rudder, vertical stabilizer, elevators and horizontal stabilizer" width="960" height="1001" loading="lazy" style="max-width:520px;margin:0 auto">
+<figcaption><b>Figure 13. The tail (empennage).</b> Fixed surfaces (vertical and horizontal stabilizers) provide stability; the hinged surfaces behind them (rudder and elevators) provide control. Image: FAA Glider Flying Handbook, public domain.</figcaption>
+</figure>
+<p>For <b>roll</b>, the hinged flaps near the outer tips of the main wings are the <b>ailerons</b>, and they always move in <b>opposite directions</b>. To roll right, the right wing must drop and the left wing must rise, so the left wing needs more lift and the right wing less. The left aileron therefore tilts <b>down</b>, increasing the curve of the left wing and its lift, while the right aileron tilts <b>up</b>, reducing the lift of the right wing: the aircraft rolls to the right. It is a common mistake to think that the aileron on the rising wing should tilt up: a raised aileron catches the wind on its top and pushes its wing <b>down</b>, which would roll the aircraft the other way.</p>
+<style>.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.vids div{font-size:14px;text-align:center}.vids video{background:#fff}@media(max-width:600px){.vids{grid-template-columns:minmax(0,1fr)}}</style>
+<figure>
+<div class="vids">
+<div><video src="media/nasa_pitch.mp4" data-auto loop muted playsinline controls preload="metadata" width="502" height="404"></video>Elevator → pitch</div>
+<div><video src="media/nasa_roll.mp4" data-auto loop muted playsinline controls preload="metadata" width="500" height="404"></video>Ailerons → roll</div>
+<div><video src="media/nasa_yaw.mp4" data-auto loop muted playsinline controls preload="metadata" width="500" height="400"></video>Rudder → yaw</div>
+</div>
+<div style="height:12px"></div>
+<video src="media/gem_roll_ailerons.mp4" poster="media/gem_roll_ailerons.jpg" data-auto loop muted playsinline controls preload="none" width="1280" height="720" aria-label="Chase view from behind a light aircraft that rolls to the right"></video>
+<figcaption><b>Figure 14. The primary controls in action (videos).</b> Top: short NASA animations; the dark surface is the one being deflected, and in the roll clip the two ailerons move in opposite directions (NASA Glenn Research Center, Beginner's Guide to Aeronautics, public domain). Bottom: a chase view of a roll to the right. Watch the outer trailing edges of the wings: the left aileron goes down, the left wing rises and the aircraft banks to the right. AI-generated clip (Google Gemini), illustrative.</figcaption>
+</figure>
+<p>A modern airliner wing carries several more movable devices that use the same principle. <b>Flaps</b> on the inner trailing edge and <b>slats</b> (or Krüger flaps) on the leading edge extend for take-off and landing to increase camber and wing area, so that the wing produces enough lift at low speed; they lower the stall speed at the price of extra drag. <b>Spoilers</b> on the upper surface rise to destroy lift on purpose, either on one wing to help roll the aircraft or on both wings as speed brakes and, after touchdown, to put the weight on the wheels. <b>Winglets</b> at the tips weaken the tip vortices and so reduce induced drag. Large jets often have two sets of ailerons, an outboard one used only at low speed and an inboard one used at high speed, when a deflection near the tip would twist the flexible wing.</p>
+<figure>
+<img src="media/wing_devices.webp" alt="Diagram of an airliner wing seen from above with numbered high-lift and control devices" width="960" height="907" loading="lazy" style="max-width:560px;margin:0 auto">
+<figcaption><b>Figure 15. The devices on an airliner wing.</b> 1 winglet; 2 low-speed aileron; 3 high-speed aileron; 4 flap-track fairings; 5 Krüger flaps; 6 slats; 7 inboard triple-slotted flaps; 8 outboard triple-slotted flaps; 9 spoilers; 10 spoilers used as air brakes. Diagram: Piotr Jaworski (PioM), CC BY-SA 2.5, via Wikimedia Commons.</figcaption>
+</figure>
+<p>Using the controls together reveals an aerodynamic trap. Generating more lift always creates the induced-drag tax. When the aircraft rolls right, the left aileron goes down to create more lift, so the left wing suddenly pays more induced drag than the right wing. The extra drag pulls the left wing backward and swings the nose to the <b>left</b>, away from the intended turn: this is <b>adverse yaw</b>. To counteract it and keep the nose aligned with the turn, the pilot applies <b>rudder</b> in the direction of the turn (right pedal), pushing the tail left and yawing the nose back to the right. Flying with ailerons and rudder working together is called a <b>coordinated</b> turn. The last two buttons of Figure 10 show the difference, and Figure 16 shows the whole sequence from above.</p>
+<figure>
+<video src="media/gem_adverse_yaw.mp4" poster="media/gem_adverse_yaw.jpg" data-auto loop muted playsinline controls preload="none" width="1280" height="720" aria-label="Light aircraft seen from above: as it rolls right its nose first swings left, then swings right into the turn"></video>
+<figcaption><b>Figure 16. Adverse yaw seen from above (video).</b> The aircraft starts rolling right with the ailerons. The lowered left aileron gives the left wing extra lift and extra induced drag, so the nose first swings left, away from the turn; right rudder then brings it back and the aircraft turns right. The swing to the left is greatly exaggerated here for visibility: in real flight it is only a few degrees. AI-generated clip (Google Gemini), illustrative.</figcaption>
+</figure>
+
+<h3 id="turning">The physics of turning (banking)</h3>
+<p>On the ground a car turns by twisting its front wheels. An aircraft does not primarily turn by swinging its nose with the rudder: it uses the ailerons to <b>roll (bank)</b> its wings to an angle. Lift always acts perpendicular to the wings. In level flight all of it points straight up and fights weight. When the aircraft banks, the lift vector tilts with the wings and splits into two components, like a single portfolio diversified into two asset classes: a <b>horizontal component</b> that pulls the aircraft sideways into the turn and provides the centripetal force, and a <b>vertical component</b> that still fights weight.</p>
+<div class="eq">$$L\cos\phi = W$$ $$L\sin\phi = \frac{W}{g}\,\frac{V^2}{R} \qquad\Rightarrow\qquad R = \frac{V^2}{g\tan\phi}$$</div>
+<p>Because part of the lift budget is now diverted sideways, the vertical component falls below the weight and, if the pilot does nothing, the aircraft starts losing altitude during the turn. To keep the altitude constant the pilot pulls back slightly on the stick: the elevator pitches the nose up, the angle of attack increases and the total lift grows until its vertical part again equals the weight. The extra lift brings more induced drag, which slows the aircraft unless engine power is added.</p>
+<p>The ratio between the lift the wings must produce and the weight is the <b>load factor</b>, <i>n</i>, measured in "g". In a level turn it depends only on the bank angle. At a 60° bank the wings must produce <b>twice</b> the lift of straight-and-level flight, which pilots call pulling 2 g: everything on board, including the structure, feels twice as heavy. A wing that must produce double the lift runs out of lift margin much sooner, so the <b>stall speed</b>, the minimum speed at which the wing can still produce the required lift, increases with the square root of the load factor: at 60° of bank it rises by about 41 %.</p>
+<div class="eq">$$n = \frac{L}{W} = \frac{1}{\cos\phi}$$ $$V_{S,\,\text{turn}} = V_S\sqrt{n}$$</div>
+<style>#turnSvg{aspect-ratio:760/360}</style>
+<figure>
+<svg id="turnSvg" viewBox="0 0 760 360" role="img" aria-label="Front view of a banked aircraft with the lift vector split into vertical and horizontal components"></svg>
+<div class="ctl">
+<label>Bank angle <input id="sPhi" type="range" min="0" max="75" value="45"> <b id="phiV">45°</b></label>
+<button id="bPull" aria-pressed="true">Pilot pulls back to hold altitude</button>
+</div>
+<div class="read" id="turnRead"></div>
+<figcaption><b>Figure 17. Banking splits the lift (interactive).</b> Seen from behind. With the pull switched off, total lift stays equal to the weight and the vertical part falls short, so the aircraft descends. With it on, total lift grows to W / cos φ. Turn radius is computed at 200 km/h.</figcaption>
+</figure>
+<figure>
+<video src="media/gem_banked_turn.mp4" poster="media/gem_banked_turn.jpg" data-auto loop muted playsinline controls preload="none" width="1280" height="720" aria-label="Airliner seen from behind in a steady banked turn to the right above the clouds"></video>
+<figcaption><b>Figure 18. A steady banked turn (video).</b> Seen from behind, the airliner holds a constant bank to the right: the lift, perpendicular to the wings, is tilted into the turn and pulls the flight path round in a circle. AI-generated clip (Google Gemini), illustrative.</figcaption>
+</figure>
+
+<h3 id="aoa">Angle of attack and stall</h3>
+<p>Pitching the nose up increases lift because it tilts the wing upward against the oncoming wind, raising the <b>angle of attack</b>. A larger angle of attack produces more lift in two linked ways. First, the steeper wing deflects a larger mass of air downward, and by Newton's third law the reaction pushes the wing up more strongly. Second, the steeper curve accelerates the flow over the top even more, dropping the upper pressure further, while air is crammed against the lower surface, raising its pressure. Up to a point the lift coefficient grows almost linearly with the angle of attack, roughly 0.1 per degree for a typical wing section, like a production line whose output rises with volume.</p>
+<p>The growth stops at the <b>critical angle of attack</b>, around 15–18° for a typical wing. Beyond it the air flowing over the upper surface can no longer follow the curve: the boundary layer separates, the smooth flow breaks away into a turbulent wake, lift collapses and drag rises sharply. This is the <b>stall</b>. A stall is a matter of angle of attack, not of speed as such: a wing can stall at any speed or attitude if the critical angle is exceeded, although in level flight it happens at the stall speed, where the maximum lift coefficient is just enough to carry the weight. The slider of Figure 4 shows the flow separating from the upper surface as the angle increases, and Figure 19 shows the same process in a wind tunnel and on a wing in flight.</p>
+<style>.vid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vid2 div{font-size:14px;text-align:center}@media(max-width:600px){.vid2{grid-template-columns:minmax(0,1fr)}}</style>
+<figure>
+<div class="vid2">
+<div><video src="media/gem_airfoil_stall.mp4" poster="media/gem_airfoil_stall.jpg" data-auto loop muted playsinline controls preload="none" width="1280" height="720" aria-label="Smoke streamlines around a wing section whose angle of attack slowly increases until the flow separates"></video>Wind tunnel: angle of attack rising to stall</div>
+<div><video src="media/gem_tufts_stall.mp4" poster="media/gem_tufts_stall.jpg" data-auto loop muted playsinline controls preload="none" width="1280" height="720" aria-label="Wool tufts on the upper surface of a wing in flight, first lying flat, then fluttering as the wing stalls"></video>In flight: wool tufts on the upper surface</div>
+</div>
+<figcaption><b>Figure 19. Watching a wing stall (videos).</b> Left: as the wing section rotates nose-up the smoke stays attached and turns smoothly downward behind it; past the critical angle it breaks away from the upper surface into a turbulent wake. Right: short wool tufts taped to a wing show the local flow direction; they lie flat in attached flow and start to flutter and twist, from the trailing edge forward, as the flow separates. Both clips are AI-generated (Google Gemini) and stylised: in a real stall the flow under the wing stays smooth, and real tufts flutter and point forward rather than standing upright.</figcaption>
+</figure>
+<div class="eq">$$V_S = \sqrt{\frac{2W}{\rho\,S\,C_{L,\max}}}$$</div>
+<p>Raising the angle of attack also raises the induced drag, because more lift is being produced. If a pilot pitches the nose up in level flight without adding engine power, the aircraft gains lift but pays a higher induced-drag tax, and its airspeed decreases. Speed, angle of attack, lift and drag are therefore always linked: any change in one moves the others.</p>
+
+<h3 id="case">Putting it together: a tail-heavy aircraft in a steep turn</h3>
+<p>The concepts combine in a classic accident chain. A small cargo aircraft is in a steep right-hand turn to line up with a runway when its cargo shifts all the way to the back, making it dangerously tail-heavy while it is banked steeply. If the pilot pulls back on the stick to stop the altitude from dropping, two dangerous reactions happen at once and reinforce each other.</p>
+<p>The first is an <b>uncontrollable pitch-up</b>. With the centre of gravity now behind the centre of lift, the aircraft is statically unstable: pulling the nose up triggers the feedback loop in which the heavy tail drags the nose higher and higher on its own. The second is an <b>accelerated stall</b>. Because of the steep bank, the load factor is already high and the stall speed is already raised. As the unstable pitch-up increases the angle of attack, induced drag spikes, airspeed bleeds off rapidly and the aircraft runs straight into that higher stall speed, with the wing at or beyond its critical angle. The wings lose lift while the aircraft is rolled on its side, and because one wing usually stalls more deeply than the other the aircraft often enters a <b>spin</b>.</p>
+<style>.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:18px 0}.chain div{flex:1 1 150px;background:var(--panel);border-radius:8px;padding:10px 12px;font-size:15px;line-height:1.35;position:relative}.chain div b{display:block;margin-bottom:4px}.chain div.hot{background:light-dark(#fde8e8,#3a1c1c)}</style>
+<div class="chain" role="list">
+<div role="listitem"><b>Cargo shifts aft</b>CG moves behind the centre of lift: no restoring moment.</div>
+<div role="listitem"><b>Steep bank</b>Load factor n = 1 / cos φ; stall speed already × √n.</div>
+<div role="listitem"><b>Pilot pulls back</b>Angle of attack rises; the unstable tail keeps raising it.</div>
+<div role="listitem"><b>Drag spikes, speed bleeds</b>More lift means more induced drag; airspeed falls toward the raised stall speed.</div>
+<div role="listitem" class="hot"><b>Accelerated stall</b>Critical angle exceeded while banked: lift lost, likely spin.</div>
+</div>
+<p>The same chain explains the second integrative idea of the first part. If a jet cruising steadily at 30,000 ft drops a heavy load of cargo, its weight falls significantly; to stay at the same level altitude it needs less lift, and because induced drag is the tax on lift, the induced drag falls too. Whenever two opposing forces or costs meet, as parasite and induced drag do, the efficient operating point is the bottom of the U, and every change in weight, balance or bank moves the aircraft along those curves.</p>
+
+<h2 id="sources">Sources and further viewing</h2>
+<p>The text is based on the tutoring notes "Introduction to Aerospace Engineering" (Flight Basics and Flight Dynamics modules), rewritten without the question-and-answer exchanges and extended with the standard equations. The file received ends at page 18 of 20, after the final Flight Dynamics assessment.</p>
+<p>Pictures and videos: wingtip vortex photograph, NASA Langley Research Center (public domain); pitch, roll and yaw animations, NASA Glenn Research Center (public domain); tail components, FAA Glider Flying Handbook (public domain); airliner wing devices, Piotr Jaworski, CC BY-SA 2.5. The video clips marked as AI-generated in Figures 7, 14, 16, 18 and 19 were made with Google Gemini: they illustrate the processes but are not real footage. All other figures and animations were drawn for these notes.</p>
+<p>These notes are kept in the GitHub repository <a href="https://github.com/Mattee21/aerospace-engineering-notes">Mattee21/aerospace-engineering-notes</a>, where every file can be edited.</p>
+<p>Worth watching next: <a href="https://www.cam.ac.uk/research/news/how-wings-really-work">How wings really work</a> (University of Cambridge, one-minute wind-tunnel video with smoke pulses over a wing); <a href="https://www.grc.nasa.gov/WWW/K-12/airplane/tunsmoke.html">NASA Glenn smoke tunnel</a> (movie of smoke flowing over a wing); <a href="https://www.nasa.gov/aeronautics/aeronautics-stem/bga/flow-visualization/">NASA flow visualization techniques</a>; <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/foilsimua">NASA FoilSim</a> (airfoil simulator); <a href="https://www.grc.nasa.gov/WWW/K-12/VirtualAero/BottleRocket/airplane/alr.html">NASA: ailerons and roll</a>.</p>
+</main>
+
+<div id="probe" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"></div>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true}],throwOnError:false})"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const colCache={};let colT=0;
+function col(v){const now=performance.now();if(now-colT>1000){for(const k in colCache)delete colCache[k];colT=now}if(!colCache[v]){probe.style.color=`var(${v})`;colCache[v]=getComputedStyle(probe).color}return colCache[v]}
+function rgb(v){const m=col(v).match(/[\d.]+/g).map(Number);return m.slice(0,3)}
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ss=(t,a,b)=>{const x=clamp((t-a)/(b-a),0,1);return x*x*(3-2*x)};
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(parent,x,y,s,attrs={}){const t=el('text',Object.assign({x,y},attrs),parent);t.textContent=s;return t}
+
+/* visibility + one animation loop */
+const anims=[];const vis=new WeakMap();
+const io=new IntersectionObserver(es=>es.forEach(e=>vis.set(e.target,e.isIntersecting)),{rootMargin:'120px'});
+function addAnim(elm,step){io.observe(elm);anims.push({elm,step})}
+let last=performance.now();
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;for(const a of anims)if(vis.get(a.elm))a.step(dt,now/1000);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+/* ---------- Figure 1: four forces ---------- */
+{
+const svg=$('forcesSvg'),cg=$('clouds'),sT=$('sT'),sL=$('sL'),state=$('fState');
+const clouds=[];
+for(let i=0;i<7;i++){const g=el('g',{},cg);const w=60+Math.random()*70;[[0,0,w*.5,w*.22],[w*.35,-w*.12,w*.35,w*.2],[-w*.3,w*.02,w*.3,w*.16]].forEach(([x,y,rx,ry])=>el('ellipse',{cx:x,cy:y,rx,ry},g));clouds.push({g,x:Math.random()*900,y:30+Math.random()*340})}
+let v=120,vy=0;
+function upd(){const T=+sT.value,L=+sL.value;
+$('aT').setAttribute('x2',186+T*1.14);$('tT').setAttribute('x',200+T*0.4);
+$('aL').setAttribute('y2',6-L*1.36);$('tL').setAttribute('y',-L*1.2+10);
+const h=T>D0+2?'accelerating (thrust > drag)':T<D0-2?'decelerating (drag > thrust)':'constant speed (thrust = drag)';
+const vv=L>W0+2?'climbing (lift > weight)':L<W0-2?'descending (weight > lift)':'constant altitude (lift = weight)';
+state.textContent=(Math.abs(T-D0)<=2&&Math.abs(L-W0)<=2)?'Steady, level flight: thrust = drag, lift = weight':'Now '+h+', '+vv}
+const D0=100,W0=100;
+sT.oninput=sL.oninput=upd;$('fReset').onclick=()=>{sT.value=100;sL.value=100;v=120;upd()};upd();
+function draw(){for(const c of clouds)c.g.setAttribute('transform',`translate(${c.x},${c.y})`)}
+draw();
+if(!RM)addAnim(svg,dt=>{const T=+sT.value,L=+sL.value;v=clamp(v+(T-D0)*1.2*dt,20,420);vy=(L-W0)*1.6;
+for(const c of clouds){c.x-=v*dt;c.y+=vy*dt;if(c.x<-120){c.x=920;c.y=20+Math.random()*360}if(c.y>440)c.y=-40;if(c.y<-40)c.y=440}draw()});
+}
+
+/* ---------- Figure 4: airflow around an airfoil ---------- */
+const CL=a=>a<=11?0.32+0.1*a:a<=15?1.62-0.0125*(15-a)**2:a<=19?1.62-0.12*(a-15):1.14-0.02*(a-19);
+{
+const cv=$('flow'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+const SC=112,DW=W/SC,X0=-3.35,Y0=H/SC/2;
+const sx=x=>(x-X0)*SC,sy=y=>(Y0-y)*SC;
+const MU=[-0.09,0.09],R0=Math.hypot(1-MU[0],MU[1]),BETA=Math.atan2(MU[1],1-MU[0]);
+const AF=[];for(let i=0;i<=200;i++){const t=i/200*2*Math.PI,zr=MU[0]+R0*Math.cos(t),zi=MU[1]+R0*Math.sin(t),d=zr*zr+zi*zi;AF.push([zr+zr/d,zi-zi/d])}
+// upper-surface table
+const NB=120,XL=-2.03,XT=2.0,UP=new Array(NB+1).fill(-9);
+for(let i=0;i<2000;i++){const t=i/2000*2*Math.PI,zr=MU[0]+R0*Math.cos(t),zi=MU[1]+R0*Math.sin(t),d=zr*zr+zi*zi,x=zr+zr/d,y=zi-zi/d;const b=Math.round((x-XL)/(XT-XL)*NB);if(b>=0&&b<=NB)UP[b]=Math.max(UP[b],y)}
+for(let i=1;i<=NB;i++)if(UP[i]<-8)UP[i]=UP[i-1];
+const yu=x=>x>=XT?0:x<=XL?0:UP[Math.round((x-XL)/(XT-XL)*NB)];
+let al=5*Math.PI/180,ad=5,gam=0,ca=1,sa=0,sep=0,simT=0;
+function setA(d){ad=d;al=d*Math.PI/180;ca=Math.cos(al);sa=Math.sin(al);gam=4*Math.PI*R0*Math.sin(al+BETA);sep=clamp((d-14)/4,0,1)}
+function inWake(zx,zy){if(sep<=0)return false;const xs=XT-sep*3.4;if(zx<xs||zx>XT+3.2)return false;
+ if(zx<=XT){const u=yu(zx),hh=0.12+0.55*sep*(zx-xs)/(XT-xs+.01)+0.1*sep;return zy>u-0.03&&zy<u+hh}
+ const ta=Math.tan(al),hh=0.12+0.65*sep,dx=zx-XT;return zy>dx*ta*0.55-0.06-0.05*dx&&zy<hh+dx*(ta+0.1*sep)}
+function vel(px,py){
+ const zx=px*ca-py*sa,zy=px*sa+py*ca;
+ // inverse Joukowski, exterior root
+ let ar=Math.hypot(zx-2,zy),a1=Math.sqrt((ar+zx-2)/2),a2=Math.sqrt(Math.max(0,(ar-zx+2)/2));if(zy<0)a2=-a2;
+ let br=Math.hypot(zx+2,zy),b1=Math.sqrt((br+zx+2)/2),b2=Math.sqrt(Math.max(0,(br-zx-2)/2));if(zy<0)b2=-b2;
+ let qr=(zx+a1*b1-a2*b2)/2,qi=(zy+a1*b2+a2*b1)/2;
+ if(Math.hypot(qr-MU[0],qi-MU[1])<R0){const d=qr*qr+qi*qi;qr=qr/d;qi=-qi/d;if(Math.hypot(qr-MU[0],qi-MU[1])<R0)return null}
+ if(inWake(zx,zy)){const u=0.22*ca+0.38*Math.sin(simT*2.3+zx*3.1+zy*6.3),v=0.22*sa+0.38*Math.cos(simT*1.9+zx*4.3-zy*5.7);return [u*ca+v*sa,-u*sa+v*ca,1]}
+ const wr=qr-MU[0],wi=qi-MU[1];const w2r=wr*wr-wi*wi,w2i=2*wr*wi,w2d=w2r*w2r+w2i*w2i;
+ const R2=R0*R0;const t1r=(R2*ca*w2r+R2*sa*w2i)/w2d,t1i=(R2*sa*w2r-R2*ca*w2i)/w2d;
+ const wd=wr*wr+wi*wi,g=gam/(2*Math.PI);const gr=(g*wi)/wd,gi=(g*wr)/wd;
+ const Wr=ca-t1r+gr,Wi=-sa-t1i+gi;
+ const zzr=qr*qr-qi*qi,zzi=2*qr*qi,zzd=zzr*zzr+zzi*zzi;const dr=1-zzr/zzd,di=zzi/zzd;const dd=dr*dr+di*di;
+ let u=(Wr*dr+Wi*di)/dd,v=-((Wi*dr-Wr*di)/dd);
+ const sp=Math.hypot(u,v);if(sp>2.6){u*=2.6/sp;v*=2.6/sp}
+ return [u*ca+v*sa,-u*sa+v*ca,0];
+}
+// pressure background
+const bg=document.createElement('canvas'),GW=180,GH=92;bg.width=GW;bg.height=GH;const bctx=bg.getContext('2d');let cpMin=0,bgKey='';
+function drawBg(){const base=rgb('--panel'),dark=(base[0]+base[1]+base[2])<300;const img=bctx.createImageData(GW,GH);cpMin=0;
+ const lo=dark?[40,90,190]:[59,111,216],hi=dark?[190,60,60]:[217,83,79];
+ for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const px=X0+(i+.5)/GW*DW,py=Y0-(j+.5)/GH*(H/SC);const v=vel(px,py);let c=base;
+  if(v){if(v[2]){const gr=dark?[95,100,110]:[160,166,176];c=base.map((b,k)=>b+(gr[k]-b)*0.55)}else{const cp=1-(v[0]*v[0]+v[1]*v[1]);if(Math.abs(px)<2.6&&Math.abs(py)<1.0)cpMin=Math.min(cpMin,cp);const t=cp<0?clamp(-cp/1.6,0,1):clamp(cp,0,1),tg=cp<0?lo:hi;c=base.map((b,k)=>b+(tg[k]-b)*t*0.85)}}
+  const o=(j*GW+i)*4;img.data[o]=c[0];img.data[o+1]=c[1];img.data[o+2]=c[2];img.data[o+3]=255}
+ bctx.putImageData(img,0,0)}
+// particles
+const N=380,TR=7,P=[];
+function spawn(p,anywhere){for(let k=0;k<20;k++){const x=anywhere?X0+Math.random()*DW:X0-0.1+Math.random()*0.3,y=Y0-Math.random()*(H/SC);if(vel(x,y)){p.x=x;p.y=y;break}}p.age=0;p.tr=[];return p}
+for(let i=0;i<N;i++)P.push(spawn({},true));
+let pulses=[],pT=0;
+function release(){const line=[];for(let k=0;k<=44;k++){const y=-1.55+k*3.1/44;line.push({x:-3.05,y,alive:true})}pulses.push(line)}
+function step(p,dt){const v1=vel(p.x,p.y);if(!v1)return false;const mx=p.x+v1[0]*dt*.5,my=p.y+v1[1]*dt*.5;const v2=vel(mx,my);if(!v2)return false;p.x+=v2[0]*dt;p.y+=v2[1]*dt;p.w=v2[2];return p.x<X0+DW+.2&&p.y<Y0+.1&&p.y>Y0-H/SC-.1}
+let running=!RM,showP=true,showPulse=true;
+function render(){
+ const key=ad+col('--panel');if(key!==bgKey){bgKey=key;if(showP)drawBg()}
+ ctx.imageSmoothingEnabled=true;
+ if(showP)ctx.drawImage(bg,0,0,W,H);else{ctx.fillStyle=col('--panel');ctx.fillRect(0,0,W,H)}
+ // airfoil
+ ctx.beginPath();AF.forEach(([x,y],i)=>{const X=x*ca+y*sa,Y=-x*sa+y*ca;i?ctx.lineTo(sx(X),sy(Y)):ctx.moveTo(sx(X),sy(Y))});ctx.closePath();ctx.fillStyle='#c9d1db';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#2b2f36';ctx.stroke();
+ // trails
+ const ink=col('--ink');ctx.lineWidth=1.4;ctx.lineCap='round';
+ ctx.strokeStyle=ink;ctx.globalAlpha=.55;ctx.beginPath();
+ for(const p of P){if(p.tr.length<2||p.w)continue;ctx.moveTo(sx(p.tr[0][0]),sy(p.tr[0][1]));for(const t of p.tr)ctx.lineTo(sx(t[0]),sy(t[1]))}ctx.stroke();
+ ctx.strokeStyle='#8a8f98';ctx.globalAlpha=.8;ctx.beginPath();
+ for(const p of P){if(p.tr.length<2||!p.w)continue;ctx.moveTo(sx(p.tr[0][0]),sy(p.tr[0][1]));for(const t of p.tr)ctx.lineTo(sx(t[0]),sy(t[1]))}ctx.stroke();ctx.globalAlpha=1;
+ // pulses
+ if(showPulse)for(const line of pulses){ctx.strokeStyle='#f2b705';ctx.lineWidth=2.5;ctx.beginPath();let pen=false;
+  for(let k=0;k<line.length;k++){const m=line[k];if(!m.alive){pen=false;continue}const n=line[k-1];if(pen&&n&&n.alive&&Math.hypot(n.x-m.x,n.y-m.y)<0.45)ctx.lineTo(sx(m.x),sy(m.y));else ctx.moveTo(sx(m.x),sy(m.y));pen=true}ctx.stroke();
+  ctx.fillStyle='#f2b705';for(const m of line)if(m.alive){ctx.beginPath();ctx.arc(sx(m.x),sy(m.y),3,0,7);ctx.fill()}}
+ ctx.fillStyle=ink;ctx.font='600 20px Calibri, Carlito, "Source Sans 3", sans-serif';ctx.fillText('relative wind  →',16,30);
+ if(sep>0){ctx.fillStyle=col('--red');ctx.fillText(sep<1?'flow starting to separate':'stall: flow separated from the upper surface',16,H-16)}
+}
+function tick(dt){simT+=dt;const h=dt*1.7;
+ for(const p of P){p.tr.push([p.x,p.y]);if(p.tr.length>TR)p.tr.shift();p.age+=dt;if(!step(p,h)||p.age>(p.w?5:14))spawn(p,false)}
+ pT+=dt;if(pT>1.9){pT=0;release()}
+ for(const line of pulses)for(const m of line)if(m.alive&&!step(m,h))m.alive=false;
+ pulses=pulses.filter(l=>l.some(m=>m.alive));render()}
+addAnim(cv,dt=>{if(running)tick(dt)});
+const sA=$('sA');
+function onA(){setA(+sA.value);$('aV').textContent=ad+'°';bgKey='';
+ const c=CL(ad),st=ad<-3?'almost no lift: near the zero-lift angle':ad<=12?'attached flow: lift grows about linearly':ad<=15?'close to the critical angle: maximum lift':'stalled: lift falls, drag rises sharply';
+ if(showP)drawBg();
+ $('flowRead').innerHTML=`<span>Angle of attack <b>${ad}°</b></span><span>Lift coefficient C<sub>L</sub> ≈ <b>${c.toFixed(2)}</b></span><span>Fastest air over the wing ≈ <b>${Math.sqrt(1-cpMin).toFixed(2)} ×</b> free-stream speed</span><span>${st}</span>`;
+ chart();render()}
+sA.oninput=onA;
+$('bPress').onclick=e=>{showP=!showP;e.target.setAttribute('aria-pressed',showP);bgKey='';render()};
+$('bPulse').onclick=e=>{showPulse=!showPulse;e.target.setAttribute('aria-pressed',showPulse);render()};
+const bP=$('bPlay');bP.textContent=running?'Pause':'Play';bP.onclick=()=>{running=!running;bP.textContent=running?'Pause':'Play';bP.setAttribute('aria-pressed',!running)};
+// lift-curve chart
+const ch=$('clChart');
+function chart(){ch.innerHTML='';const L=56,R=620,T=14,B=180,xa=a=>L+(a+4)/24*(R-L),yc=c=>B-(c+0.2)/2*(B-T);
+ el('rect',{x:xa(15),y:T,width:R-xa(15),height:B-T,style:'fill:var(--red);opacity:.08'},ch);
+ txt(ch,xa(15.4),T+20,'stall region',{'font-size':15,style:'fill:var(--red)'});
+ for(let a=-4;a<=20;a+=4){el('line',{x1:xa(a),x2:xa(a),y1:B,y2:B+5,style:'stroke:var(--mut)'},ch);txt(ch,xa(a),B+22,a+'°',{'font-size':14,'text-anchor':'middle',style:'fill:var(--mut)'})}
+ for(let c=0;c<=1.8;c+=0.6){el('line',{x1:L,x2:R,y1:yc(c),y2:yc(c),style:'stroke:var(--line)'},ch);txt(ch,L-8,yc(c)+5,c.toFixed(1),{'font-size':14,'text-anchor':'end',style:'fill:var(--mut)'})}
+ el('line',{x1:L,x2:R,y1:B,y2:B,style:'stroke:var(--mut)'},ch);
+ let d='';for(let a=-4;a<=20;a+=0.25)d+=(d?'L':'M')+xa(a).toFixed(1)+','+yc(CL(a)).toFixed(1);
+ el('path',{d,style:'fill:none;stroke:var(--acc);stroke-width:3'},ch);
+ el('circle',{cx:xa(ad),cy:yc(CL(ad)),r:7,style:'fill:var(--red);stroke:var(--bg);stroke-width:2'},ch);
+ txt(ch,L,B+42,'angle of attack α',{'font-size':15});{const t=txt(ch,L+4,T+14,'lift coefficient C',{'font-size':15});const sb=el('tspan',{dy:4,'font-size':11},t);sb.textContent='L'}
+ txt(ch,xa(14.6),yc(1.62)-10,'critical angle',{'font-size':14,'text-anchor':'end',style:'fill:var(--mut)'})}
+ch.setAttribute('viewBox','0 0 640 230');
+onA();
+}
+
+/* ---------- Figure 5: Venturi ---------- */
+{
+const cv=$('venturi'),ctx=cv.getContext('2d');const XA=40,XB=620,CY=275,H0=62;
+const hf=u=>H0*(1-0.244*Math.exp(-(((u-0.5)/0.14)**2)));
+const KE=u=>40*(H0/hf(u))**2;
+const P=[];for(let i=0;i<110;i++)P.push({u:Math.random(),s:Math.random()*1.8-0.9});
+const tr={u:0,s:0};
+function draw(){const W=cv.width,H=cv.height,ink=col('--ink'),mut=col('--mut');ctx.clearRect(0,0,W,H);
+ ctx.font='18px Calibri, Carlito, "Source Sans 3", sans-serif';
+ // fluid
+ ctx.beginPath();for(let x=XA;x<=XB;x+=4){const u=(x-XA)/(XB-XA);ctx.lineTo(x,CY-hf(u))}for(let x=XB;x>=XA;x-=4){const u=(x-XA)/(XB-XA);ctx.lineTo(x,CY+hf(u))}ctx.closePath();ctx.fillStyle='rgba(59,111,216,.12)';ctx.fill();
+ // gauges
+ [0.12,0.5,0.88].forEach(u=>{const x=XA+u*(XB-XA),top=CY-hf(u),p=100-KE(u),hp=p*1.75;ctx.fillStyle='rgba(59,111,216,.75)';ctx.fillRect(x-7,top-hp,14,hp);ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-9,top);ctx.lineTo(x-9,top-190);ctx.moveTo(x+9,top);ctx.lineTo(x+9,top-190);ctx.stroke();ctx.fillStyle=ink;ctx.textAlign='center';ctx.fillText('p = '+Math.round(p),x,top-198)});
+ // walls
+ ctx.strokeStyle=ink;ctx.lineWidth=3;ctx.beginPath();for(let x=XA;x<=XB;x+=4){const u=(x-XA)/(XB-XA);x===XA?ctx.moveTo(x,CY-hf(u)):ctx.lineTo(x,CY-hf(u))}ctx.stroke();ctx.beginPath();for(let x=XA;x<=XB;x+=4){const u=(x-XA)/(XB-XA);x===XA?ctx.moveTo(x,CY+hf(u)):ctx.lineTo(x,CY+hf(u))}ctx.stroke();
+ // particles
+ ctx.fillStyle=ink;for(const p of P){const x=XA+p.u*(XB-XA),y=CY+p.s*hf(p.u);ctx.fillRect(x-2.5,y-1,5,2)}
+ const tx=XA+tr.u*(XB-XA);ctx.fillStyle='#e8590c';ctx.beginPath();ctx.arc(tx,CY,8,0,7);ctx.fill();
+ ctx.fillStyle=mut;ctx.textAlign='center';ctx.fillText('inlet: slow, high pressure',XA+0.14*(XB-XA),CY+H0+34);ctx.fillText('throat: fast, low pressure',XA+0.5*(XB-XA),CY+H0+34);ctx.fillText('outlet',XA+0.88*(XB-XA),CY+H0+34);
+ // energy bar of the tracer
+ const k=KE(tr.u),pe=100-k,bx=700,bw=70,by=70,bh=280;ctx.textAlign='left';
+ ctx.fillStyle='rgba(59,111,216,.85)';ctx.fillRect(bx,by+bh*(1-pe/100),bw,bh*pe/100);
+ ctx.fillStyle='#e8590c';ctx.fillRect(bx,by,bw,bh*k/100);
+ ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.strokeRect(bx,by,bw,bh);
+ ctx.fillStyle=ink;ctx.fillText('energy of the',bx-8,by-38);ctx.fillText('orange parcel: $100',bx-8,by-16);
+ ctx.fillStyle='#e8590c';ctx.fillText('kinetic $'+Math.round(k),bx+bw+8,by+bh*k/200+6);
+ ctx.fillStyle='rgb(59,111,216)';ctx.fillText('pressure $'+Math.round(pe),bx+bw+8,by+bh*k/100+bh*pe/200+6);
+}
+function adv(u,dt){return u+0.11*dt*(H0/hf(u))}
+draw();
+if(!RM)addAnim(cv,dt=>{for(const p of P){p.u=adv(p.u,dt);if(p.u>1){p.u-=1;p.s=Math.random()*1.8-0.9}}tr.u=adv(tr.u,dt*0.8);if(tr.u>1)tr.u=0;draw()});
+}
+
+/* ---------- Figure 9: drag bucket ---------- */
+{
+const svg=$('dragSvg'),sW=$('sW');const rho=1.225,S=122.6,CD0=0.022,k=1/(Math.PI*0.8*9.5),KT=0.514444;
+const L=70,R=680,T=20,B=320,xv=v=>L+(v-100)/300*(R-L),yd=d=>B-d/100*(B-T);
+function curves(m){const Wn=m*1000*9.80665;const pts={p:[],i:[],t:[]};for(let v=100;v<=400;v+=2){const V=v*KT,q=.5*rho*V*V,dp=q*S*CD0/1000,di=k*Wn*Wn/(q*S)/1000;pts.p.push([v,dp]);pts.i.push([v,di]);pts.t.push([v,dp+di])}
+ const Vmd=Math.sqrt(2*Wn/(rho*S))*Math.pow(k/CD0,.25)/KT,Dmin=2*Wn*Math.sqrt(k*CD0)/1000;return{pts,Vmd,Dmin}}
+const path=a=>a.map(([v,d],i)=>(i?'L':'M')+xv(v).toFixed(1)+','+yd(Math.min(d,140)).toFixed(1)).join('');
+function draw(){const m=+sW.value;$('wV').textContent=m+' t';svg.innerHTML='';
+ el('clipPath',{id:'dclip'},svg).appendChild(el('rect',{x:L,y:T,width:R-L,height:B-T}));
+ for(let v=100;v<=400;v+=50){el('line',{x1:xv(v),x2:xv(v),y1:T,y2:B,style:'stroke:var(--line)'},svg);txt(svg,xv(v),B+22,v,{'font-size':15,'text-anchor':'middle',style:'fill:var(--mut)'})}
+ for(let d=0;d<=100;d+=20){el('line',{x1:L,x2:R,y1:yd(d),y2:yd(d),style:'stroke:var(--line)'},svg);txt(svg,L-8,yd(d)+5,d,{'font-size':15,'text-anchor':'end',style:'fill:var(--mut)'})}
+ txt(svg,(L+R)/2,B+48,'true airspeed (knots)',{'font-size':16,'text-anchor':'middle'});txt(svg,L,T-4,'drag (kN)',{'font-size':16});
+ const g=el('g',{'clip-path':'url(#dclip)'},svg);
+ if(m!==70){const r=curves(70);el('path',{d:path(r.pts.t),style:'fill:none;stroke:var(--mut);stroke-width:2;stroke-dasharray:6 6'},g)}
+ const c=curves(m);
+ el('path',{d:path(c.pts.p),style:'fill:none;stroke:var(--amb);stroke-width:3'},g);
+ el('path',{d:path(c.pts.i),style:'fill:none;stroke:var(--vio);stroke-width:3'},g);
+ el('path',{d:path(c.pts.t),style:'fill:none;stroke:var(--ink);stroke-width:4'},g);
+ el('line',{x1:xv(c.Vmd),x2:xv(c.Vmd),y1:yd(c.Dmin),y2:B,style:'stroke:var(--red);stroke-width:2;stroke-dasharray:4 4'},svg);
+ el('circle',{cx:xv(c.Vmd),cy:yd(c.Dmin),r:7,style:'fill:var(--red)'},svg);
+ txt(svg,xv(c.Vmd)+10,yd(c.Dmin)+28,'minimum drag = (L/D)max',{'font-size':15,style:'fill:var(--red)'});
+ txt(svg,xv(312),yd(c.pts.p[106][1])+24,'parasite ∝ V²',{'font-size':15,style:'fill:var(--amb)'});
+ txt(svg,xv(300),yd(c.pts.i[100][1])-10,'induced ∝ W²/V²',{'font-size':15,style:'fill:var(--vio)'});
+ txt(svg,xv(390),yd(c.pts.t[145][1])-12,'total',{'font-size':16,'font-weight':700,'text-anchor':'end'});
+ if(m!==70)txt(svg,xv(300),yd(curves(70).pts.t[100][1])+22,'70 t',{'font-size':14,style:'fill:var(--mut)'});
+ const LD=1/(2*Math.sqrt(k*CD0));
+ $('dragRead').innerHTML=`<span>Minimum-drag speed <b>${Math.round(c.Vmd)} kt</b></span><span>Minimum drag <b>${c.Dmin.toFixed(1)} kN</b></span><span>(L/D)<sub>max</sub> <b>${LD.toFixed(1)}</b> (same at any weight)</span><span>Jet best-range speed ≈ <b>${Math.round(c.Vmd*Math.pow(3,.25))} kt</b></span>`}
+sW.oninput=draw;draw();
+}
+
+/* ---------- Figure 11: CG and stability ---------- */
+{
+const svg=$('stabSvg'),sCG=$('sCG');const px=m=>640-m*56,CY=170,cbar=1.6,xL=4.6,xN=5.0,xT=9.2;let th=0,om=0,gust=false,gt=0,msg='';
+function xcg(){return 3.6+(+sCG.value)/100*2.0}
+function draw(){svg.innerHTML='';const c=xcg(),d=xL-c,l=xT-c,Tt=d/(l-d),Lw=1+Tt,SM=(xN-c)/cbar;
+ const g=el('g',{transform:`rotate(${-th},${px(c)},${CY})`},svg);
+ el('path',{d:`M${px(0)},${CY} C${px(0)+4},${CY-20} ${px(0.8)},${CY-26} ${px(1.6)},${CY-26} L${px(8.4)},${CY-22} L${px(9.6)},${CY-12} L${px(9.9)},${CY-4} L${px(8.4)},${CY+12} L${px(1.6)},${CY+20} C${px(0.8)},${CY+20} ${px(0)+4},${CY+14} ${px(0)},${CY} Z`,style:'fill:#eef1f5;stroke:#2b2f36;stroke-width:2'},g);
+ el('path',{d:`M${px(8.6)},${CY-20} L${px(9.5)},${CY-92} L${px(9.95)},${CY-92} L${px(9.8)},${CY-8} Z`,style:'fill:#dfe3e8;stroke:#2b2f36;stroke-width:2'},g);
+ el('rect',{x:px(9.6),y:CY-6,width:px(8.7)-px(9.6),height:8,rx:3,style:'fill:#8b5cf6;stroke:#2b2f36'},g);
+ el('rect',{x:px(5.3),y:CY+6,width:px(3.9)-px(5.3),height:10,rx:4,style:'fill:#cfd5dc;stroke:#2b2f36'},g);
+ // arrows
+ const ar=(x,y1,y2,color,label,lx,ly,anchor='start')=>{el('line',{x1:x,x2:x,y1,y2,style:`stroke:${color};stroke-width:6;stroke-linecap:round`,'marker-end':'url(#sAh)'},g);txt(g,lx,ly,label,{'font-size':16,'font-weight':700,style:`fill:${color}`,'text-anchor':anchor})};
+ const defs=el('defs',{},svg);const mk=el('marker',{id:'sAh',viewBox:'0 0 10 10',refX:6,refY:5,markerWidth:4,markerHeight:4,orient:'auto'},defs);el('path',{d:'M0,0 L10,5 L0,10 z',fill:'context-stroke'},mk);
+ const s=70;ar(px(xL),CY-24,CY-24-Lw*s,'var(--acc)','Lift '+Math.round(Lw*100)+'%',px(xL)+10,CY-24-Lw*s+16);
+ ar(px(c),CY+22,CY+22+s,'var(--red)','Weight 100%',px(c)+10,CY+22+s-4);
+ const tl=Math.max(10,Math.abs(Tt)*s*3);
+ if(Tt>=0)ar(px(xT),CY+6,CY+6+tl,'var(--vio)','Tail '+(Tt*100).toFixed(1)+'% ↓',px(xT)+12,CY+6+tl+18);else ar(px(xT),CY-10,CY-10-tl,'var(--vio)','Tail '+(-Tt*100).toFixed(1)+'% ↑',px(xT)+12,CY-10-tl-6);
+ // CG symbol
+ el('circle',{cx:px(c),cy:CY,r:10,style:'fill:#fff;stroke:#111;stroke-width:2'},g);el('path',{d:`M${px(c)},${CY-10} A10,10 0 0 1 ${px(c)+10},${CY} L${px(c)},${CY} Z M${px(c)},${CY+10} A10,10 0 0 1 ${px(c)-10},${CY} L${px(c)},${CY} Z`,fill:'#111'},g);
+ el('path',{d:`M${px(xN)-8},${CY+36} L${px(xN)+8},${CY+36} L${px(xN)},${CY+24} Z`,style:'fill:var(--grn)'},g);txt(g,px(xN),CY+54,'N',{'font-size':15,'font-weight':700,'text-anchor':'middle',style:'fill:var(--grn)'});
+ txt(svg,740,30,'direction of flight →',{'font-size':15,style:'fill:var(--mut)','text-anchor':'end'});
+ if(msg)txt(svg,380,320,msg,{'font-size':18,'font-weight':700,'text-anchor':'middle',style:`fill:${msg.startsWith('Stall')||msg.startsWith('Diverg')?'var(--red)':'var(--grn)'}`});
+ const ind=(Lw*Lw-1)*100;
+ $('stabRead').innerHTML=`<span>Static margin <b>${(SM*100).toFixed(0)} %</b> ${SM>0.02?'(stable)':SM<-0.02?'(unstable)':'(neutral)'}</span><span>Tail force <b>${Math.abs(Tt*100).toFixed(1)} % of weight ${Tt>=0?'down':'up'}</b></span><span>Wing lift needed <b>${(Lw*100).toFixed(1)} %</b> of weight</span><span>Wing induced drag <b>${ind>=0?'+':''}${ind.toFixed(1)} %</b> vs. a tail carrying no load</span>`}
+sCG.oninput=()=>{if(!gust)draw()};
+$('bGust').onclick=()=>{th=5;om=0;gust=true;gt=0;msg='';draw()};
+draw();
+addAnim(svg,dt=>{if(!gust)return;const SM=(xN-xcg())/cbar;const h=dt*0.45;gt+=dt;
+ om+=(-55*SM*th-1.3*om)*h;th+=om*h;
+ if(th>22){msg='Divergent pitch-up: the wing reaches its critical angle and stalls';gust=false;draw();setTimeout(()=>{th=0;msg='';draw()},3000);return}
+ if(gt>7||(Math.abs(th)<0.05&&Math.abs(om)<0.05&&gt>1)){gust=false;msg=SM>0.02?'Stable: the nose returned to its trimmed attitude':'Neutral: the disturbance is not corrected';draw();return}
+ draw()});
+}
+
+/* ---------- Figure 16: turning ---------- */
+{
+const svg=$('turnSvg'),sP=$('sPhi'),bPull=$('bPull');let pull=true;const CX=300,CY=230;
+function draw(){const f=+sP.value,r=f*Math.PI/180;$('phiV').textContent=f+'°';svg.innerHTML='';
+ const defs=el('defs',{},svg);const mk=el('marker',{id:'tAh',viewBox:'0 0 10 10',refX:6,refY:5,markerWidth:4,markerHeight:4,orient:'auto'},defs);el('path',{d:'M0,0 L10,5 L0,10 z',fill:'context-stroke'},mk);
+ el('line',{x1:0,x2:760,y1:CY+110,y2:CY+110,style:'stroke:var(--line);stroke-width:2'},svg);txt(svg,10,CY+102,'horizon',{'font-size':14,style:'fill:var(--mut)'});
+ const n=pull?1/Math.cos(r):1;const u=Math.min(95,190/Math.max(n,1e-6));
+ const g=el('g',{transform:`rotate(${f},${CX},${CY})`},svg);
+ el('rect',{x:CX-230,y:CY-4,width:460,height:9,rx:4,style:'fill:#cfd5dc;stroke:#2b2f36;stroke-width:1.5'},g);
+ el('path',{d:`M${CX-11},${CY-18} L${CX-3},${CY-80} L${CX+3},${CY-80} L${CX+11},${CY-18} Z`,style:'fill:#dfe3e8;stroke:#2b2f36'},g);
+ el('circle',{cx:CX,cy:CY,r:24,style:'fill:#eef1f5;stroke:#2b2f36;stroke-width:2'},g);
+ [-120,120].forEach(x=>el('circle',{cx:CX+x,cy:CY+16,r:13,style:'fill:#9aa3ad;stroke:#2b2f36'},g));
+ const ar=(x1,y1,x2,y2,c,w=6,dash='')=>el('line',{x1,y1,x2,y2,style:`stroke:${c};stroke-width:${w};stroke-linecap:round;${dash?'stroke-dasharray:'+dash:''}`,'marker-end':'url(#tAh)'},svg);
+ const Lx=CX+Math.sin(r)*n*u,Ly=CY-Math.cos(r)*n*u;
+ ar(CX,CY,CX,CY-Math.cos(r)*n*u,'var(--acc)',4,'8 6');ar(CX,CY,CX+Math.sin(r)*n*u,CY,'var(--grn)',4,'8 6');
+ el('line',{x1:Lx,y1:Ly,x2:CX,y2:Ly,style:'stroke:var(--mut);stroke-dasharray:3 4'},svg);el('line',{x1:Lx,y1:Ly,x2:Lx,y2:CY,style:'stroke:var(--mut);stroke-dasharray:3 4'},svg);
+ ar(CX,CY,Lx,Ly,'var(--vio)',7);ar(CX,CY+26,CX,CY+26+u*0.9,'var(--red)',7);
+ txt(svg,Lx+10,Ly-4,`Lift ${n.toFixed(2)} W`,{'font-size':16,'font-weight':700,style:'fill:var(--vio)'});
+ const vt=CY-Math.cos(r)*n*u;txt(svg,f>50?CX+8:CX-8,vt-8,'L cos φ',{'font-size':15,'text-anchor':f>50?'start':'end',style:'fill:var(--acc)'});
+ if(f>4)txt(svg,CX+Math.sin(r)*n*u+10,CY+5,'L sin φ',{'font-size':15,style:'fill:var(--grn)'});
+ txt(svg,CX-12,CY+26+u*0.9,'Weight W',{'font-size':16,'font-weight':700,'text-anchor':'end',style:'fill:var(--red)'});
+ const V=200/3.6,g9=9.80665;let h=`<span>Load factor <b>${n.toFixed(2)} g</b></span><span>Vertical part L cos φ <b>${(n*Math.cos(r)).toFixed(2)} W</b></span><span>Horizontal part L sin φ <b>${(n*Math.sin(r)).toFixed(2)} W</b></span>`;
+ if(pull){h+=`<span>Stall speed <b>+${((Math.sqrt(n)-1)*100).toFixed(0)} %</b></span>`;if(f>0)h+=`<span>Turn radius at 200 km/h <b>${Math.round(V*V/(g9*Math.tan(r)))} m</b></span><span>Turn rate <b>${(g9*Math.tan(r)/V*180/Math.PI).toFixed(1)}°/s</b></span>`}
+ else h+=`<span>Vertical lift only <b>${(Math.cos(r)*100).toFixed(0)} %</b> of weight: ${f>0?'the aircraft descends':'level'}</span>`;
+ $('turnRead').innerHTML=h}
+sP.oninput=draw;bPull.onclick=()=>{pull=!pull;bPull.setAttribute('aria-pressed',pull);draw()};draw();
+}
+
+/* ---------- videos: play only while visible ---------- */
+{const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!RM)v.play().catch(()=>{})}else v.pause()}),{threshold:.4});document.querySelectorAll('video[data-auto]').forEach(v=>vio.observe(v))}
+
+/* ---------- Figure 10: 3D lab (three.js) ---------- */
+{
+const box=$('lab');let started=false;
+const lio=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;lio.disconnect();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=init;s.onerror=fail;document.body.appendChild(s)}},{rootMargin:'400px'});
+lio.observe(box);
+function fail(){$('labFallback').textContent='The 3D view could not load here (it needs WebGL). The NASA videos in Figure 14 show the same three motions.'}
+function init(){let r;try{r=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){fail();return}
+ const T=THREE;$('labFallback').remove();r.setPixelRatio(Math.min(devicePixelRatio,2));box.appendChild(r.domElement);
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(32,16/9,0.1,200);
+ sc.add(new T.HemisphereLight(0xffffff,0x7d8a99,0.95));const dl=new T.DirectionalLight(0xffffff,0.75);dl.position.set(-5,10,7);sc.add(dl);
+ const M=c=>new T.MeshStandardMaterial({color:c,roughness:.55,metalness:.08});
+ const white=M(0xf3f5f8),grey=M(0xc5ccd5),dark=M(0x4b5563);
+ const ac=new T.Group();ac.rotation.order='YZX';sc.add(ac);
+ const add=(geo,mat,x,y,z,parent=ac)=>{const m=new T.Mesh(geo,mat);m.position.set(x,y,z);parent.add(m);return m};
+ const fus=add(new T.CylinderGeometry(.42,.42,6.2,28),white,.3,0,0);fus.rotation.z=Math.PI/2;
+ const nose=add(new T.SphereGeometry(.42,28,18),white,3.4,0,0);nose.scale.set(2.2,1,1);
+ const tc=add(new T.ConeGeometry(.42,1.8,28),white,-3.7,0,0);tc.rotation.z=Math.PI/2;
+ add(new T.BoxGeometry(1.0,.1,9),grey,.2,-.12,0);
+ const hinge=(x,y,z,parent=ac)=>{const g=new T.Group();g.position.set(x,y,z);parent.add(g);return g};
+ const ailL=hinge(-.3,-.12,-3.65),ailR=hinge(-.3,-.12,3.65);
+ add(new T.BoxGeometry(.36,.08,1.5),M(0xf59e0b),-.18,0,0,ailL);add(new T.BoxGeometry(.36,.08,1.5),M(0xf59e0b),-.18,0,0,ailR);
+ add(new T.BoxGeometry(.36,.08,2.4),grey,-.48,-.12,-1.7);add(new T.BoxGeometry(.36,.08,2.4),grey,-.48,-.12,1.7);
+ add(new T.BoxGeometry(.7,.07,3.4),grey,-3.45,.12,0);
+ const elev=hinge(-3.8,.12,0);add(new T.BoxGeometry(.3,.06,3.2),M(0x8b5cf6),-.15,0,0,elev);
+ add(new T.BoxGeometry(.9,1.5,.07),grey,-3.75,1.05,0);
+ const rud=hinge(-4.2,1.05,0);add(new T.BoxGeometry(.3,1.4,.06),M(0x14b8a6),-.15,0,0,rud);
+ [-1.7,1.7].forEach(z=>{const e=add(new T.CylinderGeometry(.24,.2,1.1,20),dark,.75,-.5,z);e.rotation.z=Math.PI/2});
+ const axes=new T.Group();ac.add(axes);
+ const axis=(len,color,rot)=>{const m=new T.Mesh(new T.CylinderGeometry(.035,.035,len,10),new T.MeshBasicMaterial({color}));if(rot==='x')m.rotation.z=Math.PI/2;if(rot==='z')m.rotation.x=Math.PI/2;axes.add(m)};
+ axis(12,0xd32f2f,'x');axis(11.5,0x2e9d4f,'z');axis(5.5,0x2563eb,'y');
+ const cgB=new T.Mesh(new T.SphereGeometry(.16,16,12),new T.MeshBasicMaterial({color:0x111111}));axes.add(cgB);
+ const grid=new T.GridHelper(40,40,0x9aa6b2,0xc7cfd8);grid.position.y=-3.2;grid.material.transparent=true;grid.material.opacity=.45;sc.add(grid);
+ const hdg=new T.Mesh(new T.CylinderGeometry(.03,.03,40,6),new T.MeshBasicMaterial({color:0x9aa6b2}));hdg.rotation.z=Math.PI/2;hdg.position.y=-3.19;sc.add(hdg);
+ let az=2.1,elv=.33,rad=15.5;function cam0(){cam.position.set(rad*Math.cos(elv)*Math.cos(az),rad*Math.sin(elv),rad*Math.cos(elv)*Math.sin(az));cam.lookAt(0,-.2,0)}cam0();
+ function size(){const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h,false);r.domElement.style.width='100%';r.domElement.style.height='100%';cam.aspect=w/h;cam.updateProjectionMatrix();r.render(sc,cam)}
+ const labRO=new ResizeObserver(size);labRO.observe(box);
+ let drag=null;r.domElement.style.touchAction='pan-y';
+ r.domElement.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];r.domElement.setPointerCapture(e.pointerId)});
+ r.domElement.addEventListener('pointermove',e=>{if(!drag)return;az+=(e.clientX-drag[0])*.008;elv=clamp(elv+(e.clientY-drag[1])*.006,-.2,1.3);drag=[e.clientX,e.clientY];cam0();r.render(sc,cam)});
+ r.domElement.addEventListener('pointerup',()=>drag=null);
+ const D=Math.PI/180;let man=null,t0=0;
+ const Mv={
+  pitch:{d:5,f:t=>({el:-22*(ss(t,0,.1)-ss(t,.42,.52))+10*(ss(t,.55,.62)-ss(t,.86,.95)),p:18*(ss(t,.07,.42)-ss(t,.58,.95))}),m:'Pitch: the pilot pulls back, the elevator tilts up, the airflow pushes the tail down and the aircraft pivots about the lateral (green) axis through the CG, so the nose rises.'},
+  roll:{d:5,f:t=>({ai:18*(ss(t,0,.1)-ss(t,.4,.5))-18*(ss(t,.55,.62)-ss(t,.86,.95)),r:35*(ss(t,.07,.42)-ss(t,.58,.95))}),m:'Roll right: left aileron down (more lift on the left wing), right aileron up (less lift on the right wing). The aircraft rotates about the longitudinal (red) axis.'},
+  yaw:{d:5,f:t=>({ru:22*(ss(t,0,.1)-ss(t,.42,.52))-12*(ss(t,.55,.62)-ss(t,.86,.95)),y:25*(ss(t,.07,.42)-ss(t,.58,.95))}),m:'Yaw right: right pedal swings the rudder to the right, the airflow pushes the tail left and the nose swings right about the vertical (blue) axis.'},
+  adverse:{d:6,f:t=>({ai:18*(ss(t,0,.1)-ss(t,.4,.5))-18*(ss(t,.55,.62)-ss(t,.86,.95)),r:35*(ss(t,.07,.42)-ss(t,.58,.95)),y:-11*(ss(t,.04,.3)-ss(t,.36,.6))+11*(ss(t,.6,.75)-ss(t,.85,.97))}),m:'Adverse yaw: rolling right with ailerons only, the lowered left aileron makes extra lift and extra induced drag, so the left wing is dragged back and the nose first swings LEFT, away from the turn. Watch the nose against the grid line.'},
+  coord:{d:6,f:t=>({ai:18*(ss(t,0,.1)-ss(t,.4,.5))-18*(ss(t,.55,.62)-ss(t,.86,.95)),ru:14*(ss(t,0,.1)-ss(t,.4,.5))-14*(ss(t,.55,.62)-ss(t,.86,.95)),r:35*(ss(t,.07,.42)-ss(t,.58,.95)),y:6*(ss(t,.1,.45)-ss(t,.6,.95))}),m:'Coordinated roll: right rudder is applied together with the ailerons, cancelling adverse yaw, so the nose follows the direction of the turn.'}};
+ function pose(s){ac.rotation.set((s.r||0)*D,-(s.y||0)*D,(s.p||0)*D);const a=(s.ai||0)*D;ailL.rotation.z=a;ailR.rotation.z=-a;elev.rotation.z=(s.el||0)*D;rud.rotation.y=(s.ru||0)*D}
+ document.querySelectorAll('#labBtns [data-m]').forEach(b=>b.onclick=()=>{man=Mv[b.dataset.m];t0=performance.now();$('labMsg').textContent=man.m});
+ $('bAxes').onclick=e=>{axes.visible=!axes.visible;e.target.setAttribute('aria-pressed',axes.visible);r.render(sc,cam)};
+ addAnim(box,()=>{if(!man)return;const t=(performance.now()-t0)/1000/man.d;if(t>=1){pose({});man=null;r.render(sc,cam);return}pose(man.f(t));r.render(sc,cam)});
+ size();
+}
+}
+}
+</script>
+</body>
+</html>
